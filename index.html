@@ -24866,26 +24866,27 @@ async function gerarPdfAnaliseClausulas(analise) {
     y -= 3;
   }
   /** limita uma lista aos `max` primeiros itens e avisa quantos ficaram só no portal */
-  function limitarLista(items, max) {
-    const list = Array.isArray(items) ? items.filter((x) => x && String(x).trim()) : [];
+  function limitarLista(items, max, maxChars) {
+    let list = Array.isArray(items) ? items.filter((x) => x && String(x).trim()) : [];
+    if (maxChars) list = list.map((x) => resumirTexto(x, maxChars));
     if (!max || list.length <= max) return list;
-    return [...list.slice(0, max), `(+${list.length - max} item(ns) na análise completa, no portal)`];
+    return list.slice(0, max);
   }
   /** encurta um texto no fim de uma frase (nunca no meio), até ~`max` caracteres */
   function resumirTexto(text, max) {
     const t = String(text || "").replace(/\s+/g, " ").trim();
     if (t.length <= max) return t;
-    const frases = t.match(/[^.!?]+[.!?]+(\s|$)/g);
-    if (!frases) return t;
+    // fim de frase = ponto/!/? seguido de espaço e início de nova frase (nunca o ponto de "250.000,00")
+    const frases = t.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9\[(])/);
     let out = "";
     for (const f of frases) {
-      if (out && (out + f).length > max) break;
-      out += f;
+      if (out && (out + " " + f).length > max) break;
+      out = out ? out + " " + f : f;
     }
-    return (out || frases[0]).trim();
+    return out;
   }
-  function drawBulletList(items, emptyText, max) {
-    const list = limitarLista(items, max);
+  function drawBulletList(items, emptyText, max, maxChars) {
+    const list = limitarLista(items, max, maxChars);
     const final = list.length ? list : [emptyText || "Nenhum item identificado."];
     final.forEach((it) => {
       const lines = wrapText(`•  ${it}`, fontRegular, FS, CONTENT_W - 10);
@@ -24935,7 +24936,7 @@ async function gerarPdfAnaliseClausulas(analise) {
         });
         if (wrapped.length) lines[lines.length - 1].advance += 2;
       } else if (b.kind === "bullets") {
-        const base = limitarLista(b.items, b.max);
+        const base = limitarLista(b.items, b.max, b.maxChars);
         const items = base.length ? base : [b.emptyText || "Nenhum item identificado."];
         items.forEach((it) => {
           const wrapped = wrapText(`•  ${it}`, fontRegular, FS, innerWidth - 10);
@@ -24967,7 +24968,7 @@ async function gerarPdfAnaliseClausulas(analise) {
       if (title) drawSectionTitle(title);
       (blocks || []).forEach((b) => {
         if (b.kind === "paragraph") drawParagraph(b.text, { bold: b.bold, size: b.size });
-        else drawBulletList(b.items, b.emptyText, b.max);
+        else drawBulletList(b.items, b.emptyText, b.max, b.maxChars);
       });
       return;
     }
@@ -25079,10 +25080,6 @@ async function gerarPdfAnaliseClausulas(analise) {
           itensSecao.forEach((item) => drawChecklistItem(item));
         }
       });
-      if (recomendadosOmitidos > 0) {
-        y -= 4;
-        drawParagraph(`(${recomendadosOmitidos} item(ns) recomendado(s) não incluído(s) neste PDF resumido — ver análise completa no portal.)`, { size: 8, color: rgb(0.4, 0.4, 0.4) });
-      }
     }
   } else {
     // ---- Modo padrão (resumo executivo) -------------------------------------
@@ -25092,12 +25089,12 @@ async function gerarPdfAnaliseClausulas(analise) {
     // exigidas. Ficam só no portal: pontos meramente informativos,
     // obrigações do cliente e recomendações além das 3 primeiras.
     drawSectionTitle("Resumo executivo");
-    drawParagraph(resumirTexto(r.resumoExecutivo || "—", 700));
+    drawParagraph(resumirTexto(r.resumoExecutivo || "—", 480));
 
     drawSectionTitle("Principais pontos");
     drawHighlightBox(
       null,
-      [{ kind: "bullets", items: r.principaisPontos, emptyText: "Nenhum ponto principal identificado.", max: 6 }],
+      [{ kind: "bullets", items: r.principaisPontos, emptyText: "Nenhum ponto principal identificado.", max: 4, maxChars: 150 }],
       TONES.destaque,
     );
 
@@ -25110,50 +25107,50 @@ async function gerarPdfAnaliseClausulas(analise) {
     if (!todosPontos.length) {
       drawParagraph("Nenhum ponto de atenção identificado.");
     } else {
+      // referência curta ("Cláusula 6ª", não o parêntese/lista que vem depois)
+      const refCurta = (ref) => String(ref || "").split(/[;(,]/)[0].trim().slice(0, 40);
       pontosPdf.forEach((pt) => {
         const tone = toneForClassificacao(pt.classificacao);
         const baixaConf = typeof pt.confianca === "number" && pt.confianca <= 0.5;
-        const titulo = `[${pt.classificacao || "—"}] ${pt.titulo || ""}${pt.referencia ? " (ref.: " + pt.referencia + ")" : ""}${baixaConf ? " - conferir" : ""}`;
-        drawHighlightBox(
-          null,
-          [
-            { kind: "paragraph", text: titulo, bold: true, color: tone.text },
-            { kind: "paragraph", text: resumirTexto(pt.descricao || "—", 320) },
-          ],
-          tone,
-        );
+        const ref = refCurta(pt.referencia);
+        const critico = ordemClass(pt.classificacao) === 0;
+        const titulo = `[${pt.classificacao || "—"}] ${pt.titulo || ""}${ref ? " (" + ref + ")" : ""}${baixaConf ? " - conferir" : ""}`;
+        // Crítico: título + descrição curta; Atenção: uma frase só (título + 1ª frase)
+        const blocos = critico
+          ? [
+              { kind: "paragraph", text: titulo, bold: true, color: tone.text },
+              { kind: "paragraph", text: resumirTexto(pt.descricao || "—", 170) },
+            ]
+          : [{ kind: "paragraph", text: `${titulo}: ${resumirTexto(pt.descricao || "", 120)}` }];
+        drawHighlightBox(null, blocos, tone);
       });
-      if (informativosOmitidos > 0) {
-        y -= 4;
-        drawParagraph(`(${informativosOmitidos} ponto(s) informativo(s) não incluído(s) neste PDF resumido — ver análise completa no portal.)`, { size: 8, color: rgb(0.4, 0.4, 0.4) });
-      }
     }
 
     // Obrigatoriedades apontadas no documento — sempre destacadas (tom dourado).
     drawSectionTitle("Obrigações da Grupoprima (obrigatoriedade conforme o documento)");
     drawHighlightBox(
       null,
-      [{ kind: "bullets", items: r.obrigacoesGrupoprima, emptyText: "Nenhuma obrigação da Grupoprima identificada.", max: 8 }],
+      [{ kind: "bullets", items: r.obrigacoesGrupoprima, emptyText: "Nenhuma obrigação da Grupoprima identificada.", max: 5, maxChars: 150 }],
       TONES.obrigatorio,
     );
 
     drawSectionTitle("Condições comerciais");
-    drawBulletList(r.condicoesComerciais, "Nenhuma condição comercial identificada.", 6);
+    drawBulletList(r.condicoesComerciais, "Nenhuma condição comercial identificada.", 4, 150);
     drawSectionTitle("Prazos e vigências");
-    drawBulletList(r.prazosEVigencias, "Nenhum prazo/vigência identificado.", 5);
+    drawBulletList(r.prazosEVigencias, "Nenhum prazo/vigência identificado.", 4, 150);
     drawSectionTitle("Seguros e gerenciamento de risco");
-    drawBulletList(r.segurosEGerenciamentoRisco, "Nenhum item de seguro/gerenciamento de risco identificado.", 5);
+    drawBulletList(r.segurosEGerenciamentoRisco, "Nenhum item de seguro/gerenciamento de risco identificado.", 3, 150);
 
     drawSectionTitle("Documentações exigidas (obrigatoriedade conforme o documento)");
     drawHighlightBox(
       null,
-      [{ kind: "bullets", items: r.documentacoesExigidas, emptyText: "Nenhuma documentação exigida identificada.", max: 12 }],
+      [{ kind: "bullets", items: r.documentacoesExigidas, emptyText: "Nenhuma documentação exigida identificada.", max: 6, maxChars: 120 }],
       TONES.obrigatorio,
     );
 
     if ((r.recomendacoesDeConferencia || []).length) {
       drawSectionTitle("Pontos a conferir");
-      drawBulletList(r.recomendacoesDeConferencia, "", 3);
+      drawBulletList(r.recomendacoesDeConferencia, "", 2, 130);
     }
   }
   const avisoObrigatorio =
