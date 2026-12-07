@@ -1,0 +1,60 @@
+/* css/modulos/envio-lote.css — Envio de Documentações em Lote (antes: EnvioLoteStyles). */
+.lote-section { margin-bottom: 18px; }
+.lote-section h3 { font-size: 12.5px; font-weight: 800; color: var(--texto); text-transform: uppercase; letter-spacing: 0.03em; margin: 0 0 8px; }
+/* Lista de documentações (2026-09-23, pedido da Iasmin: "muito
+   extenso, grande e pouco estético") — trocado de cartão com borda +
+   chip de status duplicado (badge E select mostrando o mesmo valor)
+   por linhas leves com divisor fino, um único controle de status por
+   base, e recolhimento automático dos itens já 100% resolvidos. */
+.lote-item-row { border-bottom: 1px solid var(--cinza-frio); padding: 7px 0; }
+.lote-item-row:last-child { border-bottom: none; }
+.lote-item-row-head { display:flex; align-items:center; gap:7px; width:100%; background:none; border:none; padding:2px 0; margin:0; cursor:pointer; text-align:left; font:inherit; color:inherit; }
+.lote-item-row-head:hover .lote-item-titulo { color: var(--texto); }
+.lote-item-headline { display:flex; align-items:center; gap:8px; }
+.lote-item-headline .lote-item-row-head { flex: 1 1 auto; min-width: 0; width: auto; }
+.lote-anexo-linha { display:flex; align-items:center; gap:6px; flex-wrap:wrap; max-width:100%; }
+.lote-anexo-linha .homolog-anexo-nome { overflow-wrap:anywhere; }
+.lote-item-edit-btn { flex-shrink: 0; padding: 3px 9px; font-size: 11.5px; }
+.lote-item-selmanual { color: var(--azul, #2E7DA6); opacity: 1; font-weight: 700; }
+.lote-item-chevron { color: var(--carvao); opacity:0.55; flex-shrink:0; }
+.lote-item-titulo { font-size: 12.5px; font-weight: 700; color: var(--texto); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex: 1 1 auto; min-width: 0; }
+.lote-item-origem { font-size: 9.5px; color: var(--carvao); opacity:0.65; text-transform: uppercase; letter-spacing: 0.03em; flex-shrink:0; }
+.lote-item-resumo { margin-left:auto; font-size: 11px; font-weight:600; color: var(--carvao); flex-shrink:0; white-space:nowrap; }
+.lote-item-bases { display: flex; flex-direction: column; margin-top: 4px; padding-left: 21px; }
+.lote-item-base-row { display:grid; grid-template-columns: 104px auto 1fr; align-items:center; column-gap:10px; font-size: 12px; padding: 4px 0; border-top: 1px solid rgba(15,30,45,0.05); }
+.lote-item-base-row:first-child { border-top: none; }
+.lote-item-base-nome { font-weight: 600; font-size: 11.5px; color: var(--carvao); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width: 0; }
+.lote-item-base-actions { display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end; }
+.lote-status-select-wrap { position:relative; display:inline-flex; align-items:center; }
+.lote-status-select { appearance:none; -webkit-appearance:none; -moz-appearance:none; border:none; outline:none; cursor:pointer; padding-right:20px !important; }
+.lote-status-select-caret { position:absolute; right:5px; top:50%; transform:translateY(-50%); pointer-events:none; opacity:0.6; }
+.lote-compilado-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(130px,1fr)); gap: 10px; margin-bottom: 14px; }
+.lote-compilado-card { border:1px solid var(--cinza-frio); border-radius: 8px; padding: 10px 12px; text-align:center; }
+.lote-compilado-card strong { display:block; font-size: 20px; color: var(--texto); }
+.lote-compilado-card span { font-size: 11px; color: var(--carvao); }
+.lote-etapas-list { list-style:none; margin: 0; padding: 0; display:flex; flex-direction: column; gap: 6px; }
+.lote-etapa-item { display:flex; align-items:center; gap: 8px; font-size: 12.5px; }
+.lote-etapa-item.ok { color: #0b4a2c; }
+.lote-etapa-item.erro { color: #a13333; }
+.lote-versao-zip { display:flex; align-items:center; justify-content: space-between; gap: 8px; border: 1px solid var(--cinza-frio); border-radius: 8px; padding: 8px 12px; margin-bottom: 6px; font-size: 12.5px; }
+/* Ação de exclusão da solicitação (pedido explícito da Iasmin,
+   2026-09-28) — mesmo padrão visual/CSS já usado no botão de
+   Homologação (.homolog-status-actions/.homolog-delete-btn/
+   .homolog-delete-confirm em HomologacaoDetailView), reaproveitando
+   .doc-row-delete-confirm* (já globais) pra caixa de confirmação em
+   si. */
+.lote-status-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.lote-delete-btn { color: var(--vermelho, #b3261e); border-color: rgba(179,38,30,0.35); }
+.lote-delete-btn:hover { border-color: var(--vermelho, #b3261e); }
+.lote-delete-confirm { max-width: 420px; text-align: left; margin-top: 10px; }
+.lote-previa-modal .docs-modal-body { max-height: 60vh; overflow-y: auto; }
+.lote-previa-toolbar { display:flex; align-items:center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.lote-previa-contador { font-size: 12.5px; font-weight: 600; margin-right: auto; }
+.lote-previa-linha { display:flex; align-items:flex-start; gap: 10px; padding: 8px 4px; border-bottom: 1px solid var(--cinza-frio); }
+.lote-previa-linha.desmarcado { opacity: 0.5; }
+.lote-previa-linha.desmarcado .homolog-anexo-nome { text-decoration: line-through; }
+.lote-previa-linha input[type="checkbox"] { margin-top: 3px; }
+.lote-previa-num { min-width: 34px; font-size: 12px; font-weight: 700; color: var(--carvao); padding-top: 2px; }
+.lote-previa-info { flex: 1; min-width: 0; }
+.lote-previa-meta { font-size: 12px; color: var(--carvao); }
+.lote-previa-vencido { font-size: 12px; color: var(--vermelho-alerta, #c0392b); display:flex; align-items:center; gap: 4px; margin-top: 2px; }

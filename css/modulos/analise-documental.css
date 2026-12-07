@@ -1,0 +1,34 @@
+/* css/modulos/analise-documental.css — Análise Documental (antes: ClientAnalysisStyles). */
+.client-analysis-mock-banner { display:flex; gap:8px; align-items:flex-start; background: rgba(255,214,10,0.16); color:#7a5400; border:1px solid rgba(255,214,10,0.4); border-radius:8px; padding:10px 12px; font-size:12px; line-height:1.5; margin-bottom:16px; }
+.client-analysis-section { margin-bottom: 18px; }
+.client-analysis-section h3 { font-size: 12.5px; font-weight: 800; color: var(--texto); text-transform: uppercase; letter-spacing: 0.03em; margin: 0 0 8px; }
+.client-analysis-section p { font-size: 13px; color: #333; line-height: 1.6; margin: 0; }
+.client-analysis-list { margin: 0; padding-left: 18px; font-size: 13px; color: #333; line-height: 1.7; }
+.client-analysis-point { border: 1px solid var(--cinza-frio); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+.client-analysis-point-head { display:flex; align-items:center; gap:8px; margin-bottom: 4px; flex-wrap: wrap; }
+.client-analysis-point-tag { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; padding: 2px 8px; border-radius: 999px; }
+.client-analysis-point-tag-informativo { background: rgba(46,125,166,0.14); color: #1d5a7a; }
+.client-analysis-point-tag-atencao { background: rgba(255,214,10,0.20); color: #7a5400; }
+.client-analysis-point-tag-critico { background: rgba(214,69,69,0.14); color: #a13333; }
+.client-analysis-point-tag-recomendado { background: rgba(46,163,99,0.14); color: #1f7a44; }
+.client-analysis-point-conf { font-size: 10.5px; color: var(--carvao); }
+.client-analysis-docs-list { list-style:none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.client-analysis-empty-status { display:flex; align-items:center; gap:10px; padding: 30px 10px; color: var(--carvao); font-size: 13px; }
+/* Ação de exclusão da análise (pedido explícito da Iasmin,
+   2026-09-29) — mesmo padrão visual já usado no botão de Homologação
+   e no de Envio em Lote (.homolog-delete-btn/.lote-delete-btn),
+   reaproveitando .doc-row-delete-confirm* (já globais) pra caixa de
+   confirmação em si. */
+.client-analysis-status-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.client-analysis-delete-btn { color: var(--vermelho, #b3261e); border-color: rgba(179,38,30,0.35); }
+.client-analysis-delete-btn:hover { border-color: var(--vermelho, #b3261e); }
+.client-analysis-delete-confirm { max-width: 420px; text-align: left; margin-top: 10px; }
+/* Seletor de "Tipo de análise" (padrão/checklist) no modal de nova
+   análise — pedido de 2026-09-29: uma opção dentro do mesmo modal já
+   existente, nunca uma aba nova. Reaproveita .homolog-radio-group/
+   .homolog-radio (mesmo padrão já usado em "Formato de envio" de
+   Homologação), só com layout empilhado pra caber a descrição. */
+.client-analysis-mode-group { flex-direction: column; }
+.client-analysis-mode-radio { align-items: flex-start; }
+.client-analysis-mode-radio-label { font-weight: 800; }
+.client-analysis-mode-radio-desc { font-size: 12px; font-weight: 500; color: var(--carvao); line-height: 1.5; margin-top: 2px; }

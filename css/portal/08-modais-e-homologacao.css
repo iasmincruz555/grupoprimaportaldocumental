@@ -1,0 +1,150 @@
+/* css/portal/08-modais-e-homologacao.css — Classificação, formulário e detalhe de Homologação. */
+/* ---- ClassificationModal (botão "Classificar" da conferência) ---- */
+.classify-modal { width: min(680px, 94vw); max-height: 88vh; max-height: 88dvh; }
+.classify-modal-body { display: flex; flex-direction: column; gap: 16px; }
+.classify-loading { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--carvao); padding: 20px 0; justify-content: center; }
+.classify-modal-grid { display: grid; grid-template-columns: 160px 1fr; gap: 16px; }
+.classify-preview { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.classify-preview img { width: 100%; border: 1px solid var(--cinza-frio); border-radius: 8px; display: block; }
+.classify-preview-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; height: 140px; background: var(--branco-frio); border: 1px dashed var(--cinza-frio); border-radius: 8px; color: var(--carvao); font-size: 10.5px; text-align: center; padding: 8px; }
+.classify-info { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.classify-info-row { display: flex; flex-direction: column; gap: 1px; font-size: 12px; }
+.classify-info-row > span:first-child { font-size: 10px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--carvao); }
+.classify-info-row > span:last-child { color: var(--texto); font-weight: 600; word-break: break-word; }
+.classify-evidencias h4, .classify-suggestion h4 { font-size: 12px; font-weight: 800; color: var(--texto); margin: 0 0 8px; }
+.classify-evidencias ul { margin: 0; padding-left: 18px; font-size: 12px; color: var(--carvao); display: flex; flex-direction: column; gap: 4px; }
+.classify-suggestion { background: var(--branco-frio); border-radius: 10px; padding: 14px; }
+.classify-suggestion-headrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.classify-suggestion-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 4px; }
+.classify-suggestion-grid label { display: flex; flex-direction: column; gap: 5px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; color: var(--carvao); }
+.classify-suggestion-grid select, .classify-suggestion-grid input[type="text"] {
+  border: 1.5px solid var(--cinza-frio); border-radius: 7px; padding: 8px 9px; font-size: 12.5px; color: var(--texto);
+  background: var(--card-bg); font-family: inherit; text-transform: none; font-weight: 600;
+}
+.classify-readonly { font-size: 13px; font-weight: 700; color: var(--texto); text-transform: none; }
+.classify-titulo-preview { grid-column: 1 / -1; background: var(--branco-frio); border-radius: 7px; padding: 8px 10px; }
+.classify-titulo-valor { display: block; margin-top: 2px; }
+.classify-warning { display: flex; align-items: center; gap: 6px; color: #a13333; font-size: 11.5px; font-weight: 600; margin: 10px 0 0; }
+.classify-suggestion-grid-full { grid-column: 1 / -1; }
+.classify-multi-estab { display: flex; flex-direction: column; gap: 6px; background: var(--card-bg); border: 1px solid var(--cinza-frio); border-radius: 8px; padding: 8px 10px; max-height: 160px; overflow-y: auto; }
+.classify-multi-estab-item { display: flex !important; flex-direction: row !important; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; text-transform: none; color: var(--carvao); }
+.classify-drive-org { display: flex; }
+.classify-drive-org-btn { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--carvao); cursor: not-allowed; opacity: 0.75; }
+.classify-modal-actions { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--cinza-frio); flex-shrink: 0; }
+@media (max-width: 600px) {
+  .classify-modal-grid { grid-template-columns: 1fr; }
+  .classify-suggestion-grid { grid-template-columns: 1fr; }
+  .classify-modal-actions { flex-wrap: wrap; }
+}
+
+/* ---- Homologação: formulário, anexos, credenciais, histórico ---- */
+.homolog-form-modal { width: min(560px, 92vw); }
+.homolog-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.homolog-field > label { font-size: 11px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--texto); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.homolog-field-hint { font-size: 10.5px; font-weight: 500; text-transform: none; letter-spacing: normal; color: var(--carvao); }
+.homolog-field input[type="text"], .homolog-field input[type="date"], .homolog-field input[type="password"],
+.homolog-field textarea, .homolog-field select {
+  width: 100%; border: 1.5px solid var(--cinza-frio); border-radius: 9px; padding: 11px 13px;
+  font-size: 13.5px; outline: none; color: var(--texto); background: var(--card-bg);
+  transition: border-color 0.15s, background 0.15s; font-family: inherit;
+}
+.homolog-field input:focus, .homolog-field textarea:focus, .homolog-field select:focus { border-color: var(--texto); background: var(--card-bg); }
+.homolog-field textarea { resize: vertical; min-height: 70px; }
+.homolog-bases-hint { font-size: 11.5px; color: var(--carvao); line-height: 1.5; margin: 2px 0 10px; }
+.homolog-bases-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.homolog-base-chip {
+  display: flex; align-items: center; gap: 9px; font-size: 12.5px; font-weight: 600; color: var(--texto);
+  background: var(--card-bg); border: 1.5px solid var(--cinza-frio); border-radius: 8px; padding: 9px 11px;
+  cursor: pointer; transition: border-color 0.15s, background 0.15s;
+}
+.homolog-base-chip:hover { border-color: var(--azul-2); }
+.homolog-base-chip input { margin: 0; accent-color: var(--texto); flex-shrink: 0; }
+.homolog-base-chip.active { border-color: var(--texto); background: rgba(107,254,156,0.18); }
+.homolog-bases-section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+.homolog-bases-badges { display: flex; flex-wrap: wrap; gap: 7px; }
+.homolog-base-badge { display: inline-flex; align-items: center; background: rgba(107,254,156,0.18); border: 1px solid rgba(0,55,83,0.18); color: var(--texto); font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; }
+.homolog-radio-group { display: flex; gap: 10px; }
+.homolog-radio { flex: 1; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--texto); background: var(--card-bg); border: 1.5px solid var(--cinza-frio); border-radius: 9px; padding: 11px 13px; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.homolog-radio input { margin: 0; accent-color: var(--texto); }
+.homolog-radio:hover { border-color: var(--azul-2); }
+.homolog-radio.active { border-color: var(--texto); background: rgba(107,254,156,0.18); }
+.homolog-security-note { display: flex; gap: 8px; align-items: flex-start; background: rgba(46,125,166,0.08); color: #1d5a7a; border: 1px solid rgba(46,125,166,0.25); border-radius: 8px; padding: 10px 12px; font-size: 11.5px; line-height: 1.5; margin-top: 8px; }
+.homolog-security-note svg { flex-shrink: 0; margin-top: 1px; }
+.homolog-dropzone { display: flex; flex-direction: column; align-items: center; gap: 6px; border: 1.5px dashed var(--cinza-frio); border-radius: 10px; padding: 20px; color: var(--carvao); font-size: 12.5px; cursor: pointer; text-align: center; }
+.homolog-dropzone:hover { border-color: var(--texto); color: var(--texto); }
+.homolog-anexos-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.homolog-anexo-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--texto); background: var(--branco-frio); border: 1px solid var(--cinza-frio); border-radius: 7px; padding: 7px 9px; }
+.homolog-anexo-item svg:first-child { flex-shrink: 0; }
+.homolog-anexo-nome { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.homolog-anexo-tamanho { color: var(--carvao); font-size: 11px; flex-shrink: 0; }
+.homolog-anexos-total { font-size: 11px; color: var(--carvao); margin: 8px 0 0; }
+.empty-note { font-size: 11.5px; color: var(--carvao); line-height: 1.5; margin: 10px 0 0; }
+/* ---- Formulário de Homologação (2026-10-20): modalidades, painel de envio, CC e rodapé fixo ---- */
+.homolog-new-modal .homolog-field { margin-bottom: 14px; }
+.homolog-new-modal .homolog-form-actions { bottom: -16px; margin-bottom: -16px; padding-bottom: 16px; z-index: 3; box-shadow: 0 -10px 14px -10px rgba(0,0,0,0.35); }
+.homolog-radio-group-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.homolog-radio-group-3 .homolog-radio { padding: 10px 11px; font-size: 12.5px; line-height: 1.25; }
+.homolog-formato-dica { margin: 2px 0 0; }
+.homolog-envio-panel { background: var(--branco-frio); border: 1px solid var(--cinza-frio); border-radius: 10px; padding: 14px 14px 4px; margin: 0 0 16px; }
+.homolog-envio-panel .homolog-field { margin-bottom: 12px; }
+.homolog-panel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.homolog-panel-nota { margin: -2px 0 10px; }
+.homolog-envio-panel .homolog-security-note { margin: 0 0 12px; }
+.homolog-pass-wrap { position: relative; display: flex; align-items: center; }
+.homolog-pass-wrap input { width: 100%; padding-right: 40px !important; }
+.homolog-pass-toggle { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: none; border: none; border-radius: 6px; color: var(--carvao); cursor: pointer; }
+.homolog-pass-toggle:hover, .homolog-pass-toggle:focus-visible { color: var(--texto); background: rgba(120,140,155,0.2); }
+.homolog-cc-row { display: flex; gap: 8px; }
+.homolog-cc-row input { flex: 1; min-width: 0; }
+.homolog-cc-add { display: inline-flex; align-items: center; gap: 5px; flex: none; background: none; color: var(--texto); border: 1.5px solid var(--cinza-frio); border-radius: 9px; padding: 0 13px; font-family: inherit; font-weight: 700; font-size: 12.5px; cursor: pointer; }
+.homolog-cc-add:hover:not(:disabled) { border-color: var(--texto); }
+.homolog-cc-add:disabled { opacity: 0.45; cursor: default; }
+.homolog-cc-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; }
+.homolog-cc-chip { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; background: rgba(107,254,156,0.16); border: 1px solid rgba(107,254,156,0.5); color: var(--texto); border-radius: 999px; padding: 3px 4px 3px 10px; font-size: 12px; font-weight: 600; }
+.homolog-cc-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.homolog-cc-chip button { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border: none; border-radius: 50%; background: rgba(120,140,155,0.25); color: inherit; cursor: pointer; padding: 0; flex: none; }
+.homolog-cc-chip button:hover { background: rgba(214,69,69,0.35); }
+.homolog-field-error input, .homolog-field-error select, .homolog-field-error textarea { border-color: #D64545 !important; }
+.homolog-field-error > label { color: #D64545; }
+@media (max-width: 767px) {
+  .homolog-radio-group-3 { grid-template-columns: 1fr; }
+  .homolog-panel-grid { grid-template-columns: 1fr; gap: 0; }
+  .homolog-cc-row { flex-direction: column; }
+  .homolog-cc-add { justify-content: center; padding: 9px 13px; }
+}
+.homolog-form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--cinza-frio); position: sticky; bottom: 0; background: var(--card-bg); }
+.homolog-status-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.homolog-conclusao-erro { display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(220, 38, 38, 0.45); background: rgba(220, 38, 38, 0.1); color: var(--texto); font-size: 13px; line-height: 1.45; }
+.homolog-conclusao-erro svg { flex: 0 0 auto; margin-top: 2px; color: #ef4444; }
+.homolog-delete-btn { color: var(--vermelho, #b3261e); border-color: rgba(179,38,30,0.35); }
+.homolog-delete-btn:hover { border-color: var(--vermelho, #b3261e); }
+.homolog-delete-confirm { max-width: 420px; text-align: left; margin-top: 10px; }
+.audit-pagination { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding: 10px 4px 0; font-size: 12.5px; color: var(--carvao); }
+.audit-pagination-nav { display: flex; align-items: center; gap: 8px; }
+.audit-pagination-nav .icon-btn-dark:disabled { opacity: 0.35; cursor: default; }
+.homolog-credenciais { display: flex; flex-direction: column; gap: 10px; background: var(--branco-frio); border: 1px solid var(--cinza-frio); border-radius: 10px; padding: 14px 16px; }
+.homolog-credenciais-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; }
+.homolog-credenciais-row span:first-child { color: var(--carvao); font-weight: 600; flex-shrink: 0; }
+.homolog-credenciais-row span:last-child { font-family: 'SFMono-Regular', Consolas, monospace; color: var(--texto); text-align: right; word-break: break-word; }
+.homolog-link-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.homolog-link-row input { flex: 1; min-width: 180px; border: 1.5px solid var(--cinza-frio); border-radius: 9px; padding: 10px 12px; font-size: 13px; color: var(--texto); background: var(--card-bg); outline: none; }
+.homolog-link-row input:focus { border-color: var(--texto); }
+.homolog-historico { display: flex; flex-direction: column; }
+.homolog-historico-item { display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid var(--cinza-frio); font-size: 12.5px; color: var(--texto); }
+.homolog-historico-item:first-child { border-top: none; }
+.homolog-historico-item svg { flex-shrink: 0; margin-top: 1px; }
+.homolog-historico-when { color: var(--carvao); font-size: 11px; margin-top: 2px; }
+.homolog-resumo-origem { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--branco-frio); border: 1px solid var(--cinza-frio); border-radius: 9px; padding: 8px 10px; font-size: 12px; color: var(--texto); margin-bottom: 12px; }
+.homolog-resumo-origem > span { flex: 1; min-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.homolog-checklist { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.homolog-checklist-item { display: flex; align-items: center; gap: 8px; background: var(--branco-frio); border: 1px solid var(--cinza-frio); border-radius: 9px; padding: 8px 10px; }
+.homolog-checklist-numero { font-weight: 800; color: var(--texto); font-size: 12px; flex-shrink: 0; }
+.homolog-checklist-desc { flex: 1; min-width: 120px; border: 1px solid var(--cinza-frio); border-radius: 7px; padding: 7px 9px; font-size: 12.5px; color: var(--texto); background: var(--card-bg); outline: none; }
+.homolog-checklist-desc:focus { border-color: var(--texto); }
+.homolog-checklist-select { border: 1px solid var(--cinza-frio); border-radius: 7px; padding: 7px 9px; font-size: 12px; color: var(--texto); background: var(--card-bg); outline: none; max-width: 220px; }
+.homolog-checklist-select:focus { border-color: var(--texto); }
+.homolog-checklist-actions { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+
+/* ---- HomologacaoDetailView: cards com respiro (pedido da Iasmin, 2026-10-01: "Pouco estético, design otimizado, mas sem layout e sem áreas de respiro agradaveis") ---- */
+.homolog-detail-card { background: var(--card-bg); border: 1px solid var(--cinza-frio); border-radius: 12px; padding: 20px 22px; margin-top: 22px; margin-bottom: 0; }
+.homolog-detail-card h3 { margin-top: 0; }

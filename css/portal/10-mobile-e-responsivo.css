@@ -1,0 +1,218 @@
+/* css/portal/10-mobile-e-responsivo.css — Cartões mobile, drawer do menu, tablet, celular e paisagem. */
+/* ---- Cards de empresa (mobile) ---- */
+.desktop-only { display: block !important; }
+.mobile-only { display: none !important; }
+.company-cards { display: flex; flex-direction: column; gap: 10px; }
+.company-card-mobile { text-align: left; background: var(--card-bg); border: 1px solid var(--cinza-frio); border-radius: 12px; padding: 14px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; }
+.company-card-mobile-top { display: flex; justify-content: space-between; align-items: center; }
+.company-card-mobile-row { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--carvao); }
+.company-card-mobile-row span:first-child { font-weight: 700; color: var(--texto); }
+.company-card-mobile-cta { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 4px; padding: 10px; background: var(--branco-frio); border-radius: 8px; color: var(--texto); font-weight: 800; font-size: 12.5px; border: none; cursor: pointer; flex: 1; }
+.company-card-mobile-ctas { display: flex; gap: 8px; margin-top: 4px; }
+.company-card-mobile-cta-secondary { background: var(--card-bg); border: 1px solid var(--cinza-frio); }
+.company-table-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+
+/* ---- Menu mobile / drawer da sidebar ---- */
+.mobile-menu-btn { display: none; background: var(--branco-frio); border: 1px solid var(--cinza-frio); color: var(--texto); border-radius: 8px; width: 38px; height: 38px; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+.mobile-overlay { display: none; }
+.chat-toggle-label { display: inline; }
+
+/* =====================================================================
+   BREAKPOINTS
+   Mobile:  <768px   — navegação em drawer, colunas únicas/2, cards
+   Tablet:  768–1023px — navegação em drawer (mesma da mobile), mas
+            grids em 2 colunas e menos densidade que o celular
+   Desktop: >=1024px — layout atual (sidebar fixa, grids completos)
+   A sidebar vira drawer em qualquer largura < 1024px: um tablet em
+   pé se beneficia do mesmo padrão de navegação por gaveta.
+   ===================================================================== */
+
+/* =====================================================================
+   "MEU PERFIL" (pedido da Iasmin, 2026-09-25) — só componentes NOVOS
+   (avatar, toggle de notificações, seletor de tema em pílulas); todo
+   o resto da tela (section-block, view-header, docs-modal,
+   company-table, status-badge, doc-view-btn...) já existia e é só
+   reaproveitado, sem nenhuma alteração visual nova aqui.
+   ===================================================================== */
+.profile-user-card { display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.profile-avatar {
+  width: 56px; height: 56px; border-radius: 50%; flex-shrink: 0;
+  background: var(--azul); color: #fff; display: flex; align-items: center; justify-content: center;
+  font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 17px; letter-spacing: 0.02em;
+}
+.profile-user-info { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.profile-user-name { font-size: 15px; font-weight: 800; color: var(--texto); }
+.profile-user-email { font-size: 12.5px; color: var(--carvao); }
+.profile-user-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 2px; }
+.profile-user-meta-item { font-size: 12px; font-weight: 700; color: var(--carvao); }
+.profile-user-meta-secondary { font-size: 11.5px; color: var(--carvao); opacity: 0.85; gap: 14px; }
+.profile-access-row, .profile-pref-row, .profile-session-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  padding: 12px 0; border-top: 1px solid var(--cinza-frio);
+}
+.profile-access-row:first-of-type, .profile-pref-row:first-of-type, .profile-session-row:first-of-type { border-top: none; padding-top: 0; }
+.profile-field-label { font-size: 11px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--carvao); margin-bottom: 3px; }
+.profile-field-value { font-size: 13px; font-weight: 700; color: var(--texto); }
+.profile-field-hint { font-size: 11.5px; color: var(--carvao); }
+.pref-choice-group { display: inline-flex; background: var(--branco-frio); border-radius: 9px; padding: 3px; gap: 2px; }
+.pref-choice {
+  border: none; background: none; padding: 7px 13px; border-radius: 7px; font-size: 12px; font-weight: 700;
+  color: var(--carvao); cursor: pointer; transition: background 0.15s, color 0.15s;
+}
+.pref-choice:hover { color: var(--texto); }
+.pref-choice.active { background: var(--azul); color: #fff; }
+.toggle-switch {
+  position: relative; width: 40px; height: 23px; border-radius: 999px; border: none; cursor: pointer;
+  background: var(--cinza-frio); padding: 0; flex-shrink: 0; transition: background 0.15s;
+}
+.toggle-switch.on { background: var(--verde); }
+.toggle-switch-knob {
+  position: absolute; top: 2.5px; left: 2.5px; width: 18px; height: 18px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.25); transition: transform 0.15s;
+}
+.toggle-switch.on .toggle-switch-knob { transform: translateX(17px); }
+.profile-activity-list { display: flex; flex-direction: column; }
+.profile-activity-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 0; border-top: 1px solid var(--cinza-frio); font-size: 12.5px;
+}
+.profile-activity-item:first-child { border-top: none; padding-top: 0; }
+.profile-activity-action { font-weight: 700; color: var(--texto); }
+.profile-activity-when { color: var(--carvao); font-size: 11.5px; white-space: nowrap; }
+.profile-session-info { display: flex; align-items: center; gap: 12px; }
+.profile-session-info > svg { color: var(--carvao); flex-shrink: 0; }
+.portal-root[data-theme="dark"] .pref-choice-group { background: rgba(255,255,255,0.06); }
+.portal-root[data-theme="dark"] .toggle-switch { background: rgba(255,255,255,0.14); }
+
+/* ---- Tablet + Mobile: navegação em drawer (768px e abaixo de 1024px) ---- */
+@media (max-width: 1023px) {
+  .mobile-menu-btn { display: flex; }
+  .mobile-overlay.visible { display: block; position: fixed; inset: 0; background: rgba(0,55,83,0.45); z-index: 35; }
+  .sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0; width: min(280px, 84vw); z-index: 40;
+    transform: translateX(-100%); transition: transform 0.25s ease;
+    box-shadow: 8px 0 24px rgba(0,0,0,0.2);
+    padding-top: calc(22px + env(safe-area-inset-top));
+    padding-bottom: calc(22px + env(safe-area-inset-bottom));
+    padding-left: calc(16px + env(safe-area-inset-left));
+    overflow-y: auto;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-logo { max-height: 32px; }
+  .topbar {
+    padding-top: calc(12px + env(safe-area-inset-top));
+    padding-left: calc(14px + env(safe-area-inset-left));
+    padding-right: calc(14px + env(safe-area-inset-right));
+    padding-bottom: 12px;
+    gap: 8px;
+  }
+  .content { padding: 18px 16px 40px; }
+  .chat-overlay { padding: 0; align-items: flex-end; justify-content: center; }
+  .chat-drawer { width: 100%; height: 90vh; height: 90dvh; border-radius: 16px 16px 0 0; animation: chatSheetIn 0.22s ease-out; }
+  .chat-input-row { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+  /* O painel de filtros compacto (pedido de 2026-09-25) é só pra
+     desktop — no mobile quem abre é o modal (.filters-modal-body),
+     que reaproveita a mesma .filter-field. Sem esse reforço aqui, os
+     campos ficariam pequenos demais pra tocar com o dedo. */
+  .filters-modal-body .filter-field { font-size: 11.5px; gap: 6px; }
+  /* "Meu Perfil" no mobile (item 17 do pedido): cards já empilham
+     sozinhos (section-block é block-level), só as LINHAS internas
+     (usuário/senha/preferência/sessão) precisam virar 1 coluna em
+     vez de "label à esquerda, controle à direita". */
+  .profile-access-row, .profile-pref-row, .profile-session-row {
+    flex-direction: column; align-items: flex-start; gap: 10px;
+  }
+  .profile-access-row > button, .profile-session-row > button { width: 100%; justify-content: center; }
+  .profile-user-card { gap: 12px; }
+  .filters-modal-body .filter-field input, .filters-modal-body .filter-field select {
+    padding: 12px 12px; font-size: 14px;
+  }
+  .viewer-overlay { padding: 0; }
+  .viewer-modal { width: 100%; height: 100%; height: 100dvh; border-radius: 0; }
+  .docs-modal-overlay { padding: 12px; }
+  .docs-modal, .homolog-form-modal { max-width: 100%; }
+  .filters-modal-actions { padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+  .kpi-hero-row { grid-template-columns: 1fr; gap: 8px; }
+  .homolog-bases-grid { grid-template-columns: 1fr; }
+  .homolog-radio-group { flex-direction: column; }
+
+  /* alvos de toque confortáveis em telas de toque */
+  .nav-item, .mini-download-btn, .doc-download-btn, .doc-view-btn, .chip,
+  .zip-bar-btn, .add-doc-btn, .compare-toggle-btn, .filters-btn,
+  .mobile-menu-btn, .icon-btn, .icon-btn-dark, .icon-btn-accent,
+  .user-badge-logout, .company-mini-docs-btn, .profile-nav-btn { min-height: 40px; }
+}
+
+/* ---- Tablet: 2 colunas nos grids, mas ainda com espaço de sobra ---- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .kpi-grid, .kpi-grid-5, .company-mini-grid { grid-template-columns: repeat(2, 1fr); }
+  .company-meta-grid { grid-template-columns: repeat(2, 1fr); }
+  .desktop-only { display: none !important; }
+  .mobile-only { display: block !important; }
+  .filters-btn.mobile-only { display: flex !important; }
+  .filters-bar:not(.mobile-open) { display: none; }
+}
+
+/* ---- Celular: colunas únicas/duplas, mais compacto, sem colunas apertadas ---- */
+@media (max-width: 767px) {
+  .view-header { flex-wrap: wrap; }
+  .kpi-grid, .kpi-grid-5, .kpi-grid-3 { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .kpi-grid-3 > :nth-child(3) { grid-column: 1 / -1; }
+  .lote-cta { width: 100%; }
+  .company-mini-grid { grid-template-columns: 1fr; }
+  .company-meta-grid { grid-template-columns: 1fr; }
+  .desktop-only { display: none !important; }
+  .mobile-only { display: block !important; }
+  .filters-btn.mobile-only { display: flex !important; }
+  .filters-bar:not(.mobile-open) { display: none; }
+  .filters-bar.mobile-open { width: 100%; }
+  .content { padding: 14px 12px 36px; }
+  .kpi-card { padding: 11px 12px; }
+  .section-block { margin-bottom: 22px; }
+  .central-operacoes { padding: 16px; margin-bottom: 20px; }
+  .central-operacoes-counts, .central-operacoes-actions { gap: 6px; }
+  .central-op-count, .central-op-action { font-size: 11.5px; padding: 7px 10px; }
+  .company-header { padding: 16px 16px; }
+  .company-header-top { flex-wrap: wrap; gap: 8px; }
+  .company-quick-actions { gap: 6px; }
+  .company-quick-action { font-size: 11.5px; padding: 7px 10px; }
+
+  .chat-toggle-label { display: none; }
+  .user-badge-logout-label { display: none; }
+  .user-badge-name { display: none; }
+  .user-badge { padding-left: 6px; }
+  .chat-toggle { padding: 9px 11px; }
+  .search-box { padding: 7px 10px; }
+  .filters-modal { max-width: 100%; }
+  .filter-field select, .filter-field input, .login-field input,
+  .search-box input, .chat-input-row input, .docs-modal-search input,
+  .homolog-field input, .homolog-field textarea, .homolog-field select,
+  .homolog-link-row input { font-size: 16px; }
+
+  .doc-row { flex-direction: column; align-items: stretch; gap: 10px; }
+  .doc-row-actions { align-items: stretch; }
+  .doc-row-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .doc-card-actions { flex-direction: column; }
+  .doc-card-actions button { width: 100%; justify-content: center; }
+  .doc-card-grid { grid-template-columns: 92px 1fr; }
+  .conference-item-grid { grid-template-columns: 1fr; }
+  .conference-item-actions { flex-direction: column; }
+  .conference-item-actions button { width: 100%; justify-content: center; }
+  .version-compare-selects { flex-direction: column; align-items: stretch; }
+  .version-compare-selects select { width: 100%; }
+  .compare-bar { flex-wrap: wrap; }
+}
+
+/* ---- Celulares bem estreitos: aperta só o essencial, nunca corta texto ---- */
+@media (max-width: 380px) {
+  .topbar { gap: 6px; }
+  .chat-toggle { padding: 8px 9px; }
+  .company-header { padding: 16px 14px; }
+  .kpi-grid, .kpi-grid-5 { gap: 6px; }
+}
+
+/* ---- Paisagem em telas baixas (celular deitado): evita cortar modais cheios de altura ---- */
+@media (max-height: 480px) and (orientation: landscape) {
+  .chat-drawer, .viewer-modal { height: 96dvh; }
+  .docs-modal, .homolog-form-modal { max-height: 92dvh; }
+}

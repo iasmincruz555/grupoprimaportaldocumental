@@ -1,0 +1,92 @@
+/* css/portal/02-layout-e-menu.css — Menu lateral, ícones, Meu Perfil, barra recolhível e largura total das abas. */
+/* Ícones maiores (proporção do menu do Pipedrive): 22px no menu, 20px nos botões do rodapé. */
+.sidebar .nav-item svg { width: 22px; height: 22px; flex-shrink: 0; stroke-width: 1.9; }
+.sidebar .profile-nav-btn svg, .sidebar .theme-toggle-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+.nav-item:hover { background: rgba(255,255,255,0.06); color: #fff; }
+.nav-item.active { background: rgba(107,254,156,0.14); color: var(--verde); font-weight: 700; }
+.sidebar-bottom { margin-top: auto; display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1); }
+/* "Meu Perfil" reposicionado pra cima do "Modo escuro" (pedido da Iasmin,
+   2026-09-25) — mesmo peso visual do botão de tema, bem mais discreto
+   que o .nav-item.active (que usa fundo verde cheio e negrito). */
+.profile-nav-btn { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); color: rgba(243,243,246,0.85); font-size: 12px; font-weight: 700; padding: 8px 10px; border-radius: 8px; cursor: pointer; margin: 0 8px; transition: background 0.15s, border-color 0.15s; text-align: left; }
+.profile-nav-btn:hover { background: rgba(255,255,255,0.12); }
+.profile-nav-btn.active { background: rgba(107,254,156,0.10); border-color: rgba(107,254,156,0.32); color: var(--verde); }
+.theme-toggle-btn { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); color: rgba(243,243,246,0.85); font-size: 12px; font-weight: 700; padding: 8px 10px; border-radius: 8px; cursor: pointer; margin: 0 8px; transition: background 0.15s; }
+.theme-toggle-btn:hover { background: rgba(255,255,255,0.12); }
+.sidebar-contact { font-size: 10.5px; line-height: 1.5; color: rgba(243,243,246,0.68); padding: 0 8px; }
+.sidebar-contact a { color: var(--verde); text-decoration: underline; word-break: break-word; }
+.sidebar-foot { padding: 0 8px; font-size: 10px; color: rgba(243,243,246,0.4); }
+/* Barra lateral recolhível (desktop): arrastar a borda direita com o mouse. */
+.sidebar { position: relative; transition: width 0.18s ease; }
+.sidebar.arrastando { transition: none; user-select: none; }
+.sidebar-logo-icone { display: none; }
+.sidebar-resize-handle { display: none; }
+@media (min-width: 1024px) {
+  .sidebar-resize-handle {
+    display: block; position: absolute; top: 0; bottom: 0; right: -4px; width: 9px;
+    cursor: col-resize; z-index: 6; touch-action: none;
+  }
+  .sidebar-resize-handle::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 3px; width: 3px; border-radius: 2px;
+    background: transparent; transition: background 0.15s;
+  }
+  .sidebar-resize-handle:hover::after, .sidebar.arrastando .sidebar-resize-handle::after { background: rgba(107,254,156,0.55); }
+  .sidebar.recolhida { width: 72px; padding-left: 10px; padding-right: 10px; }
+  .sidebar.recolhida .sidebar-logo { display: none; }
+  .sidebar.recolhida .sidebar-logo-icone { display: block; width: 36px; height: 36px; margin: 0 auto; }
+  .sidebar.recolhida .nav-item { justify-content: center; padding: 11px 0; }
+  .sidebar.recolhida .nav-item svg { width: 24px; height: 24px; }
+  .sidebar.recolhida .nav-item span,
+  .sidebar.recolhida .profile-nav-btn span,
+  .sidebar.recolhida .theme-toggle-btn span { display: none; }
+  .sidebar.recolhida .profile-nav-btn,
+  .sidebar.recolhida .theme-toggle-btn { justify-content: center; margin: 0; padding: 9px 0; }
+  .sidebar.recolhida .sidebar-contact,
+  .sidebar.recolhida .sidebar-foot { display: none; }
+}
+
+.main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.topbar { display: flex; align-items: center; gap: 12px; padding: 14px 26px; border-bottom: 1px solid var(--cinza-frio); background: var(--card-bg); }
+.search-box { flex: 1; display: flex; align-items: center; gap: 8px; background: var(--card-bg); border: 1px solid var(--cinza-frio); border-radius: 8px; padding: 8px 12px; color: var(--carvao); transition: border-color 0.15s; }
+.search-box:focus-within { border-color: var(--texto); }
+.search-box input { border: none; background: transparent; outline: none; font-size: 13px; width: 100%; color: var(--texto); }
+.chat-toggle { display: flex; align-items: center; gap: 6px; background: var(--azul); color: var(--verde); border: none; padding: 9px 14px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; flex-shrink: 0; }
+.chat-toggle:hover { background: var(--azul-2); }
+.user-badge { display: flex; align-items: center; gap: 8px; padding-left: 10px; margin-left: 2px; border-left: 1px solid var(--cinza-frio); flex-shrink: 0; }
+.user-badge-name { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--texto); }
+.user-badge-role { font-size: 9.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--texto); background: rgba(107,254,156,0.28); padding: 2px 6px; border-radius: 999px; }
+.user-badge-logout { display: flex; align-items: center; gap: 6px; background: var(--branco-frio); border: 1px solid var(--cinza-frio); color: var(--carvao); padding: 8px 12px; border-radius: 8px; cursor: pointer; flex-shrink: 0; font-size: 12px; font-weight: 700; }
+.user-badge-logout:hover { border-color: var(--texto); color: var(--texto); }
+
+/* Largura total (2026-10, pedido da Iasmin): as abas usam quase toda a
+   largura útil em desktop, com margens equilibradas que crescem com a
+   tela. Os antigos limites de 920/1120px saíram; só sobra um teto
+   generoso (telas ultralargas) para as linhas não ficarem longas
+   demais. Tablet/celular seguem as media queries mais abaixo. */
+.content { flex: 1; overflow-y: auto; padding: 26px clamp(22px, 2.4vw, 48px) 60px; }
+.view, .view-wide { width: 100%; max-width: 2000px; margin-left: auto; margin-right: auto; }
+.view-header { margin-bottom: 22px; display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--carvao); margin: 0 0 6px; }
+.eyebrow-pill { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--texto); background: rgba(107,254,156,0.14); border: 1px solid rgba(107,254,156,0.65); padding: 3px 10px; border-radius: 999px; margin: 0 0 8px; }
+.view h1 { font-family: 'Archivo', sans-serif; font-weight: 900; font-size: clamp(20px, 4.5vw, 26px); letter-spacing: -0.01em; margin: 0 0 8px; color: var(--texto); }
+.lede { color: var(--carvao); font-size: clamp(12.5px, 3vw, 14px); margin: 0; max-width: 760px; line-height: 1.5; }
+.view-header-compact { margin-bottom: 20px; }
+.view-header-compact h1 { margin: 0 0 4px; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 26px; }
+.kpi-grid-4 { margin-bottom: 0; }
+.kpi-grid-5 { grid-template-columns: repeat(5, 1fr); }
+.kpi-card { background: var(--card-bg); border: 1px solid var(--cinza-frio); border-radius: 10px; padding: 13px 15px; }
+.kpi-top { display: flex; align-items: center; gap: 7px; color: var(--carvao); margin-bottom: 8px; }
+.kpi-label { font-size: 12px; font-weight: 600; }
+.kpi-value { font-family: 'Archivo', sans-serif; font-weight: 900; font-size: clamp(20px, 5vw, 28px); color: var(--texto); line-height: 1; }
+.kpi-sub { font-size: 11px; color: var(--carvao); margin-top: 6px; }
+.kpi-accent .kpi-value { color: #C98A00; }
+.kpi-danger .kpi-value { color: #D64545; }
+
+.kpi-hero-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 16px; }
+.kpi-card-hero { padding: 16px 18px; }
+.kpi-card-hero .kpi-label { font-size: 12.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; }
+
+.kpi-new-homolog-btn { display: flex; align-items: center; gap: 8px; background: var(--azul); color: var(--verde); border: none; border-radius: 10px; padding: 13px 15px; font-weight: 700; font-size: 13.5px; cursor: pointer; text-align: left; transition: background 0.15s; }
+.kpi-new-homolog-btn:hover { background: var(--azul-2); }

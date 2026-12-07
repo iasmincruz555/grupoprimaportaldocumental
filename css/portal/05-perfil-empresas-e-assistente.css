@@ -1,0 +1,227 @@
+/* css/portal/05-perfil-empresas-e-assistente.css — Meu Perfil, cartão da empresa, destaque de documento e painel lateral do assistente. */
+/* Meu Perfil em telas largas: seções em duas colunas balanceadas, em vez de
+   uma única coluna esticada. */
+@media (min-width: 1100px) {
+  .profile-view { column-count: 2; column-gap: 56px; }
+  .profile-view > .view-header { column-span: all; }
+  .profile-view > .section-block { break-inside: avoid; }
+}
+/* Largura total: em desktop o cartão da empresa vira uma faixa (identidade |
+   números | ações) em vez de uma coluna estreita com a tela vazia ao lado. */
+@media (min-width: 1100px) {
+  .empresa-card-unica { display: grid; grid-template-columns: minmax(0, 1.1fr) auto minmax(0, 1fr); align-items: center; gap: 22px 40px; padding: 28px 32px; }
+  .empresa-card-unica-stats { border-top: none; border-bottom: none; border-left: 1px solid var(--cinza-frio); border-right: 1px solid var(--cinza-frio); padding: 4px 40px; gap: 40px; }
+  .empresa-card-unica-actions { justify-content: flex-end; }
+  .empresa-card-unica > :nth-child(n+5) { grid-column: 1 / -1; }
+}
+.empresa-card-unica-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.empresa-card-unica-corp-toggle { display: flex; align-items: center; gap: 7px; background: var(--card-bg); color: var(--texto); border: 1.5px solid var(--cinza-frio); border-radius: 10px; padding: 10px 14px; font-weight: 700; font-size: 12.5px; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.empresa-card-unica-corp-toggle:hover { border-color: var(--texto); background: var(--branco-frio); }
+.empresa-card-unica-corp-toggle[aria-expanded="true"] { border-color: var(--verde); background: rgba(107,254,156,0.08); }
+.table-wrap { background: var(--card-bg); border: 1px solid var(--cinza-frio); border-radius: 10px; overflow: hidden; }
+.company-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.company-table th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--carvao); background: var(--branco-frio); padding: 11px 16px; font-weight: 700; border-bottom: 1px solid var(--cinza-frio); }
+.company-table td { padding: 13px 16px; border-top: 1px solid var(--cinza-frio); vertical-align: middle; }
+.company-table tr:not(thead tr) { cursor: pointer; transition: background 0.1s; }
+.company-table tr:hover td { background: var(--branco-frio); }
+.cell-company { display: flex; flex-direction: column; gap: 2px; }
+.cell-company-name { font-weight: 700; color: var(--texto); }
+.cell-company-sub { font-size: 11.5px; color: var(--carvao); }
+.mono { font-variant-numeric: tabular-nums; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 12.5px; }
+.empty-state { padding: 30px; text-align: center; color: var(--carvao); font-size: 13px; }
+
+.status-badge { display: inline-block; padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+.status-ok { background: rgba(107,254,156,0.18); color: #0b4a2c; }
+.status-vencido { background: rgba(214,69,69,0.14); color: #a13333; }
+.doc-validade-vencida { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.doc-validade-vencida-txt { color: #a13333; font-weight: 600; }
+.portal-root[data-theme="dark"] .doc-validade-vencida-txt { color: #FF9B9B; }
+.status-proximo { background: rgba(255,214,10,0.20); color: #7a5400; }
+.status-conferencia { background: rgba(201,138,0,0.14); color: #7a5400; }
+.status-nova { background: rgba(46,125,166,0.14); color: #1d5a7a; }
+.status-andamento { background: rgba(10,74,107,0.16); color: var(--azul-2); }
+.status-cancelada { background: rgba(92,95,97,0.14); color: var(--carvao); }
+
+.back-btn { display: flex; align-items: center; gap: 6px; background: none; border: none; color: var(--carvao); font-size: 12.5px; font-weight: 600; cursor: pointer; margin-bottom: 16px; padding: 0; }
+.back-btn:hover { color: var(--texto); }
+.company-header { background: var(--card-bg); border: 1px solid var(--cinza-frio); border-radius: 12px; padding: 22px 24px; margin-bottom: 26px; }
+.company-header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.company-header-tag { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: var(--carvao); }
+.company-header h1 { font-family: 'Archivo', sans-serif; font-weight: 900; font-size: clamp(18px, 4.5vw, 24px); margin: 0 0 3px; color: var(--texto); }
+.company-header-legal { font-size: 12.5px; color: var(--carvao); margin: 0 0 18px; }
+.company-meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 20px; border-top: 1px solid var(--cinza-frio); padding-top: 16px; }
+.company-quick-actions { display: flex; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--cinza-frio); margin-top: 16px; padding-top: 16px; }
+.company-quick-action { display: flex; align-items: center; gap: 6px; background: var(--branco-frio); border: 1px solid var(--cinza-frio); color: var(--texto); padding: 8px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; transition: border-color 0.15s; }
+.company-quick-action:hover { border-color: var(--texto); }
+.meta-label { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--carvao); margin-bottom: 3px; }
+.meta-value { display: block; font-size: 13px; color: var(--texto); font-weight: 600; }
+
+.category-list { display: flex; flex-direction: column; gap: 8px; }
+.category-item { background: var(--card-bg); border: 1px solid var(--cinza-frio); border-radius: 10px; overflow: hidden; }
+.category-empty { opacity: 0.72; }
+.category-item-head { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; background: none; border: none; cursor: pointer; color: var(--texto); font-weight: 700; font-size: 13.5px; }
+.category-item-left { display: flex; align-items: center; gap: 9px; }
+.category-item-right { display: flex; align-items: center; gap: 8px; color: var(--carvao); }
+.category-count { background: var(--branco-frio); border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 700; }
+.category-item-body { padding: 4px 15px 14px; border-top: 1px solid var(--cinza-frio); }
+.category-subgroup-title { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; color: var(--carvao); margin: 14px 0 2px; }
+.category-subgroup-title:first-child { margin-top: 6px; }
+.empty-note { font-size: 12.5px; color: var(--carvao); padding-top: 10px; margin: 0; }
+.doc-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 12px 0; border-top: 1px solid var(--cinza-frio); }
+.doc-row:first-child { border-top: none; }
+/* doc-anchor-highlight (pedido explícito da Iasmin, 2026-09-25):
+   pulso temporário na linha do documento pra onde o clique no
+   título de um cartão do chat levou a pessoa — some sozinho depois
+   de alguns segundos, nunca fica marcado permanentemente. Aplicada
+   tanto no doc-row (versão única) quanto no timeline-item
+   (DocFamilyHistory, versão atual). */
+.doc-anchor-highlight { animation: docAnchorPulse 2.4s ease-out; border-radius: 8px; }
+@keyframes docAnchorPulse {
+  0% { background: rgba(107,254,156,0.28); box-shadow: 0 0 0 3px rgba(107,254,156,0.28); }
+  100% { background: transparent; box-shadow: 0 0 0 3px rgba(107,254,156,0); }
+}
+.doc-row-main { display: flex; gap: 10px; }
+.doc-row-main svg { margin-top: 2px; color: var(--texto); flex-shrink: 0; }
+.doc-row-title { font-size: 13px; font-weight: 700; color: var(--texto); }
+.doc-row-version { font-weight: 500; color: var(--carvao); font-size: 11.5px; margin-left: 4px; }
+.doc-titulo-editable { display: inline-flex; align-items: center; gap: 4px; }
+.doc-titulo-edit-pencil { display: inline-flex; align-items: center; justify-content: center; border: none; background: transparent; color: var(--carvao); opacity: 0.45; cursor: pointer; padding: 2px; border-radius: 4px; }
+.doc-titulo-edit-pencil:hover { opacity: 1; background: rgba(0,55,83,0.08); }
+.doc-titulo-edit { display: inline-flex; align-items: center; gap: 4px; }
+.doc-titulo-edit-input { font: inherit; font-weight: 700; color: var(--texto); border: 1px solid var(--texto); border-radius: 4px; padding: 2px 6px; min-width: 160px; }
+.doc-titulo-edit-btn { display: inline-flex; align-items: center; justify-content: center; border: none; background: transparent; color: var(--carvao); cursor: pointer; padding: 2px; border-radius: 4px; }
+.doc-titulo-edit-btn:hover { background: rgba(0,55,83,0.08); }
+.timeline-sub { margin-top: 2px; }
+.doc-scope-badge { display: inline-flex; align-items: center; gap: 3px; font-weight: 700; font-size: 10px; letter-spacing: 0.02em; text-transform: uppercase; color: var(--texto); background: rgba(0,55,83,0.08); border-radius: 999px; padding: 1px 7px 1px 6px; margin-left: 6px; vertical-align: middle; }
+.doc-scope-badge svg { flex-shrink: 0; }
+.doc-row-sub { font-size: 11.5px; color: var(--carvao); margin-top: 2px; }
+.doc-row-flag { display: flex; gap: 5px; align-items: flex-start; font-size: 11.5px; color: #1c4f66; margin-top: 5px; max-width: 420px; }
+.doc-row-flag-warn { color: #7a5400; }
+.doc-row-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+.doc-row-btns { display: flex; gap: 6px; }
+.mini-download-btn { display: flex; align-items: center; gap: 4px; background: var(--branco-frio); border: 1px solid var(--cinza-frio); color: var(--texto); font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 6px; cursor: pointer; }
+.mini-download-btn:hover { border-color: var(--texto); }
+.mini-download-btn:disabled { opacity: 0.6; cursor: default; }
+.doc-row-delete-btn { color: var(--vermelho, #b3261e); border-color: rgba(179,38,30,0.35); }
+.doc-row-delete-btn:hover { border-color: var(--vermelho, #b3261e); }
+.doc-row-delete-confirm { display: flex; flex-direction: column; gap: 8px; background: rgba(179,38,30,0.06); border: 1px solid rgba(179,38,30,0.3); border-radius: 8px; padding: 10px; font-size: 11.5px; color: var(--carvao); max-width: 280px; text-align: right; }
+.doc-row-delete-confirm-actions { display: flex; gap: 6px; justify-content: flex-end; }
+.doc-row-delete-confirm-btn { display: flex; align-items: center; gap: 4px; background: var(--vermelho, #b3261e); border: none; color: #fff; font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+.doc-row-delete-confirm-btn:disabled { opacity: 0.6; cursor: default; }
+.add-doc-btn { display: flex; align-items: center; gap: 5px; background: none; border: 1px dashed var(--cinza-frio); color: var(--carvao); font-size: 11.5px; font-weight: 700; padding: 7px 10px; border-radius: 7px; cursor: pointer; margin-top: 10px; width: 100%; justify-content: center; }
+.add-doc-btn:hover { border-color: var(--texto); color: var(--texto); }
+.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+.pill-dot { width: 6px; height: 6px; border-radius: 50%; }
+
+/* Assistente como painel lateral ancorado à direita (pedido da
+   Iasmin, 2026-09-25: "voltar a ser um painel na lateral") — em vez
+   de um modal centralizado, o painel agora ocupa a altura inteira
+   da tela, encostado na borda direita. Atualizado em 2026-09-25
+   (pedido da Iasmin: "habilite o funcionamento simultâneo do
+   assistente e do restante das páginas") — o overlay não escurece
+   mais nem captura cliques no restante da tela (pointer-events:
+   none), então o resto do portal continua totalmente clicável/
+   utilizável com o painel aberto; só o próprio .chat-drawer (a
+   faixa visível do painel) recebe eventos de ponteiro. Fechar
+   agora é só pelo botão "X" (não há mais backdrop pra clicar).
+   No mobile continua como bottom sheet (ver media query abaixo). */
+.chat-overlay { position: fixed; inset: 0; display: flex; align-items: stretch; justify-content: flex-end; z-index: 70; padding: 0; pointer-events: none; }
+.chat-drawer { position: relative; width: clamp(420px, 34vw, 580px); max-width: 100%; height: 100%; height: 100dvh; background: var(--card-bg); border-radius: 16px 0 0 16px; overflow: hidden; box-shadow: -16px 0 50px rgba(0,0,0,0.35); display: flex; flex-direction: column; z-index: 10; animation: chatDockIn 0.22s ease-out; pointer-events: auto; }
+.chat-context { display: flex; align-items: center; gap: 6px; padding: 7px 16px; font-size: 11.5px; color: var(--carvao); background: var(--branco-frio); border-bottom: 1px solid var(--cinza-frio); flex-shrink: 0; min-width: 0; }
+.chat-context svg { flex-shrink: 0; color: var(--texto); }
+.chat-context span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-context strong { color: var(--texto); }
+.assistant-fab { position: fixed; right: calc(22px + env(safe-area-inset-right)); bottom: calc(22px + env(safe-area-inset-bottom)); z-index: 30; display: inline-flex; align-items: center; gap: 8px; background: var(--azul); color: var(--verde); border: 1px solid rgba(107,254,156,0.45); border-radius: 999px; padding: 12px 18px 12px 15px; font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; box-shadow: 0 10px 28px rgba(0,0,0,0.28); transition: transform 0.15s, background 0.15s, box-shadow 0.15s; }
+.assistant-fab:hover { background: var(--azul-2); transform: translateY(-2px); box-shadow: 0 14px 32px rgba(0,0,0,0.34); }
+.assistant-fab:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+@media (max-width: 767px) { .assistant-fab { padding: 13px; right: calc(14px + env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); } .assistant-fab-label { display: none; } }
+@keyframes chatDockIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes chatSheetIn { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.chat-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: var(--azul); color: #fff; flex-shrink: 0; }
+.chat-header-title { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 13px; }
+.chat-header-title svg { color: var(--verde); }
+.icon-btn { background: none; border: none; color: #fff; cursor: pointer; opacity: 0.8; }
+.icon-btn:hover { opacity: 1; }
+.chat-body { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.chat-msg { font-size: 12.5px; line-height: 1.5; padding: 9px 11px; border-radius: 10px; max-width: 94%; white-space: pre-line; }
+.chat-msg-assistant { background: var(--branco-frio); color: var(--texto); align-self: flex-start; border-bottom-left-radius: 2px; }
+.chat-msg-user { background: var(--azul); color: #fff; align-self: flex-end; border-bottom-right-radius: 2px; }
+.chat-msg-rich { max-width: 100%; }
+.chat-msg-lead { margin-bottom: 8px; }
+
+.doc-card { background: var(--card-bg); border: 1px solid var(--cinza-frio); border-radius: 10px; padding: 11px 12px; margin-top: 2px; }
+.doc-card-head { display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 12.5px; color: var(--texto); margin-bottom: 8px; }
+/* doc-card-title-link (pedido explícito da Iasmin, 2026-09-25):
+   clicar no título de um documento entregue pelo assistente leva
+   direto até ele dentro do portal (Base certa, categoria já
+   expandida, linha em destaque) — só existe dentro do chat. */
+.doc-card-title-link { cursor: pointer; border-radius: 4px; }
+.doc-card-title-link:hover { text-decoration: underline; text-decoration-color: var(--azul-2); }
+.doc-card-title-link:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+.doc-card-grid { display: grid; grid-template-columns: 74px 1fr; row-gap: 4px; column-gap: 6px; font-size: 11.5px; color: var(--carvao); margin-bottom: 10px; }
+.doc-card-grid span:nth-child(odd) { font-weight: 700; color: var(--texto); }
+.doc-badge { background: rgba(0,55,83,0.08); color: var(--texto); border-radius: 999px; padding: 1px 7px; font-size: 10.5px; font-weight: 700; }
+.doc-card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.doc-download-btn { display: flex; align-items: center; gap: 6px; background: var(--verde); color: var(--azul); border: none; padding: 7px 12px; border-radius: 7px; font-weight: 800; font-size: 11.5px; cursor: pointer; }
+.doc-download-btn:hover { filter: brightness(0.96); }
+.doc-download-btn:disabled { opacity: 0.65; cursor: default; }
+.doc-view-btn { display: flex; align-items: center; gap: 6px; background: var(--card-bg); color: var(--texto); border: 1px solid var(--cinza-frio); padding: 7px 12px; border-radius: 7px; font-weight: 800; font-size: 11.5px; cursor: pointer; }
+.doc-view-btn:hover { border-color: var(--texto); }
+.doc-view-btn:disabled { opacity: 0.65; cursor: default; }
+
+.found-list { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.found-ok { display: flex; align-items: center; gap: 6px; color: #0b4a2c; font-size: 12px; }
+.found-missing { display: flex; align-items: center; gap: 6px; color: #a13333; font-size: 12px; }
+
+.doc-mini-cards { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.doc-mini-card { display: flex; align-items: center; gap: 7px; background: var(--card-bg); border: 1px solid var(--cinza-frio); border-radius: 8px; padding: 6px 9px; font-size: 11.5px; color: var(--texto); }
+.doc-mini-card span { flex: 1; font-weight: 600; }
+.doc-mini-card button { background: var(--branco-frio); border: 1px solid var(--cinza-frio); border-radius: 5px; padding: 4px 6px; cursor: pointer; color: var(--texto); display: flex; }
+.doc-mini-card button:hover { border-color: var(--texto); }
+.doc-mini-card button:disabled { opacity: 0.6; cursor: default; }
+
+/* doc-multi-empresas (pedido explícito da Iasmin, 2026-09-23): pedido
+   de um documento pra "matriz e filiais"/"filial X e matriz" — várias
+   bases na mesma pergunta — mostra uma linha compacta por base/
+   documento (reaproveita .doc-mini-card acima) com um botão "Ver
+   mais" que expande pro card completo (.doc-card, o mesmo de sempre)
+   só daquele item, em vez de empilhar N cards inteiros de uma vez. */
+.doc-multi-company-base { flex: 0 0 auto !important; font-weight: 800; color: var(--carvao); white-space: nowrap; }
+.doc-mini-card .doc-scope-badge { flex: 0 0 auto; }
+.doc-mini-card .doc-mini-expand-btn { white-space: nowrap; font-size: 11px; font-weight: 700; padding: 4px 8px; }
+.doc-multi-company-expanded { margin-bottom: 2px; }
+.doc-multi-company-collapse { background: none; border: none; color: var(--texto); font-weight: 700; font-size: 11px; cursor: pointer; padding: 2px 0 6px; }
+.doc-multi-company-collapse:hover { text-decoration: underline; }
+
+.zip-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--card-bg); border: 1px dashed var(--texto); border-radius: 8px; padding: 8px 10px; margin-top: 4px; }
+.zip-bar-info { display: flex; align-items: center; gap: 8px; color: var(--texto); min-width: 0; }
+.zip-bar-label { font-size: 11.5px; font-weight: 800; }
+.zip-bar-sub { font-size: 10.5px; color: var(--carvao); margin-top: 1px; }
+.zip-bar-btn { display: flex; align-items: center; gap: 6px; background: var(--azul); color: var(--verde); border: none; padding: 7px 11px; border-radius: 7px; font-weight: 800; font-size: 11px; cursor: pointer; flex-shrink: 0; white-space: nowrap; }
+.zip-bar-btn:hover { background: var(--azul-2); }
+.zip-bar-btn-done { background: #0b4a2c; color: var(--verde); }
+.spin { animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.chat-suggestions {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 6px;
+  padding: 6px 14px;
+  flex-shrink: 0;
+  scrollbar-width: thin;
+}
+.chat-suggestions::-webkit-scrollbar { height: 4px; }
+.chat-suggestions::-webkit-scrollbar-track { background: transparent; }
+.chat-suggestions::-webkit-scrollbar-thumb { background: var(--cinza-frio); border-radius: 999px; }
+.chip { background: var(--branco-frio); border: 1px solid var(--cinza-frio); color: var(--texto); font-size: 11px; padding: 5px 9px; border-radius: 999px; cursor: pointer; flex-shrink: 0; white-space: nowrap; }
+.chip:hover { border-color: var(--texto); }
+.chat-input-row { display: flex; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--cinza-frio); flex-shrink: 0; }
+.chat-input-row input { flex: 1; border: 1px solid var(--cinza-frio); border-radius: 8px; padding: 9px 11px; font-size: 12.5px; outline: none; min-width: 0; }
+.chat-input-row input:focus { border-color: var(--texto); }
+.icon-btn-accent { background: var(--verde); border: none; color: var(--azul); width: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+
+.toast { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 9px; font-size: 12.5px; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,0.18); max-width: 86%; }
+.toast-error { background: #fff5f5; color: #a13333; border: 1px solid #f3caca; }
+.toast-info { background: #eef6fb; color: #1c4f66; border: 1px solid #cfe3ee; }

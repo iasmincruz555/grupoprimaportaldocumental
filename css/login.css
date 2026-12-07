@@ -1,0 +1,79 @@
+/* css/login.css — Tela de login, acesso pendente, primeiro acesso, alterar senha (antes: LOGIN_SCREEN_CSS). */
+.login-screen {
+  --azul: #003753; --azul-2: #0A4A6B; --verde: #6BFE9C; --cinza-frio: #E2E2E5; --carvao: #5C5F61; --branco-frio: #F3F3F6;
+  color-scheme: light;
+  min-height: 640px; min-height: min(640px, 100dvh); width: 100%; border-radius: 14px; overflow: hidden;
+  position: relative;
+  background:
+    radial-gradient(1000px 800px at 32% 18%, rgba(24,95,135,0.65), transparent 60%),
+    radial-gradient(1300px 1000px at 70% 100%, rgba(0,18,30,0.55), transparent 70%),
+    linear-gradient(160deg, #01202f 0%, #003753 42%, #0a4a6b 78%, #0d5a80 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; padding: clamp(14px, 4vw, 24px);
+  transition: opacity 0.25s ease;
+}
+.login-screen-leaving { opacity: 0; }
+.login-screen button:focus-visible, .login-screen input:focus-visible {
+  outline: 2px solid var(--verde); outline-offset: 2px; border-radius: 4px;
+}
+.login-card {
+  position: relative; z-index: 1;
+  background: rgba(255,255,255,0.98); border-radius: 16px; width: 100%; max-width: 400px;
+  padding: clamp(24px, 6vw, 40px) clamp(20px, 5vw, 34px) clamp(20px, 5vw, 32px);
+  box-shadow: 0 22px 50px rgba(0,15,28,0.35), 0 1px 0 rgba(255,255,255,0.05) inset;
+  max-height: 100%; overflow-y: auto;
+}
+.login-logo-wrap { display: flex; justify-content: center; margin-bottom: 22px; }
+.login-logo { width: 100%; max-width: 260px; height: auto; object-fit: contain; display: block; }
+.login-title { font-family: 'Archivo', sans-serif; font-weight: 900; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--texto); margin: 0 0 6px; text-align: center; }
+.login-sub { font-size: 12.5px; color: var(--carvao); text-align: center; margin: 0 0 28px; }
+.login-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.login-field label { font-size: 11px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--texto); }
+.login-field-input-wrap { position: relative; display: flex; align-items: center; }
+/* Só o ícone à ESQUERDA (Mail/Lock, filho direto do wrap) usa posicionamento
+   absoluto por aqui — o seletor era genérico demais (".login-field-input-wrap svg")
+   e também capturava o ícone de olho dentro do botão à direita, tirando-o do fluxo
+   normal: o botão colapsava para ~16×16px (só o padding, sem o conteúdo interno
+   contando no tamanho) e o ícone ficava deslocado, vazando para fora do botão. */
+.login-field-input-wrap > svg { position: absolute; left: 13px; color: var(--carvao); pointer-events: none; }
+.login-field input {
+  width: 100%; border: 1.5px solid var(--cinza-frio); border-radius: 9px; padding: 13px 14px 13px 38px;
+  font-size: 14px; outline: none; color: var(--texto); background: var(--card-bg); transition: border-color 0.15s, background 0.15s;
+}
+.login-field input:focus { border-color: var(--texto); background: var(--card-bg); }
+.login-password-toggle {
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+  background: none; border: none; border-radius: 6px; color: var(--carvao); cursor: pointer; pointer-events: auto;
+}
+.login-password-toggle:hover, .login-password-toggle:focus-visible { color: var(--texto); background: rgba(0,55,83,0.06); }
+.login-field input[type="password"], .login-field input[data-pwvisible="true"] { padding-right: 40px; }
+.login-error { display: flex; align-items: center; gap: 7px; background: rgba(214,69,69,0.1); color: #a13333; font-size: 12px; font-weight: 600; padding: 10px 12px; border-radius: 8px; margin-bottom: 16px; }
+.login-hint { display: flex; align-items: flex-start; gap: 7px; background: rgba(0,55,83,0.06); color: var(--azul); font-size: 12px; font-weight: 600; padding: 10px 12px; border-radius: 8px; margin-bottom: 16px; line-height: 1.4; }
+.login-success-note { display: flex; align-items: center; gap: 7px; background: rgba(107,254,156,0.14); color: #1c7a45; font-size: 12px; font-weight: 600; padding: 10px 12px; border-radius: 8px; margin-bottom: 16px; }
+.portal-root[data-theme="dark"] .login-error { background: rgba(214,69,69,0.24); color: #FF9B9B; }
+.portal-root[data-theme="dark"] .login-hint { background: rgba(111,187,227,0.20); color: #6FBBE3; }
+.portal-root[data-theme="dark"] .login-success-note { background: rgba(107,254,156,0.22); color: #7FE6A0; }
+.login-submit {
+  width: 100%; background: var(--azul); color: #ffffff; border: none; padding: 14px; border-radius: 9px;
+  font-family: 'Archivo', sans-serif; font-weight: 900; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+  cursor: pointer; margin-top: 8px; transition: filter 0.15s, transform 0.05s;
+}
+.login-submit:hover { filter: brightness(1.15); }
+.login-submit:active { transform: scale(0.99); }
+.login-submit:disabled { opacity: 0.75; cursor: default; }
+.login-submit-secondary { background: none; color: var(--carvao); box-shadow: none; text-transform: none; font-family: inherit; font-weight: 700; letter-spacing: 0; margin-top: 10px; }
+.login-submit-secondary:hover { filter: none; color: var(--texto); }
+/* Link pequeno "Primeiro acesso? Cadastre-se" / "Já tem conta? Entrar"
+   (pedido da Iasmin, 2026-09-25) — deliberadamente discreto (texto
+   simples, sem virar outro botão cheio), logo abaixo do botão
+   principal. */
+.login-alt-link { display: block; width: 100%; text-align: center; background: none; border: none; padding: 0; margin-top: 16px; font-size: 12.5px; font-weight: 700; color: var(--carvao); cursor: pointer; }
+.login-alt-link:hover { color: var(--azul); text-decoration: underline; }
+.login-domain-hint { font-size: 10.5px; font-weight: 500; color: var(--carvao); margin-top: 4px; }
+.login-footer { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--cinza-frio); font-size: 10.5px; color: var(--carvao); text-align: center; letter-spacing: 0.02em; }
+/* "Entrar com Google" (2026-09-29) — divisor "ou" + botão do Google
+   Identity Services, abaixo do login por senha. */
+.login-google-block { margin-top: 18px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.login-google-divider { width: 100%; display: flex; align-items: center; gap: 10px; color: var(--carvao); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.login-google-divider::before, .login-google-divider::after { content: ""; flex: 1; height: 1px; background: var(--cinza-frio); }
