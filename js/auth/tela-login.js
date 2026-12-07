@@ -187,7 +187,7 @@ function LoginScreen({
       /*#__PURE__*/ React.createElement(
         "h1",
         { className: "login-title" },
-        mode === "codigo" ? "Confirme seu e-mail" : mode === "cadastro" ? "Criar conta" : "Portal Gestão",
+        mode === "codigo" ? "Confirme seu e-mail" : mode === "cadastro" ? "Criar conta" : "Portal Documental",
       ),
       /*#__PURE__*/ React.createElement(
         "p",

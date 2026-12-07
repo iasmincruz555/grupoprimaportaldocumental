@@ -769,7 +769,7 @@ async function gerarPdfAnaliseClausulas(analise) {
     }
   }
   const avisoObrigatorio =
-    "Documento gerado a partir de uma análise automatizada; não substitui a revisão jurídica/comercial humana antes de qualquer aceite, assinatura ou início de operação. Versão resumida: a análise completa está no Portal Gestão.";
+    "Documento gerado a partir de uma análise automatizada; não substitui a revisão jurídica/comercial humana antes de qualquer aceite, assinatura ou início de operação. Versão resumida: a análise completa está no Portal Documental.";
   // Rodapé desenhado na zona CLARA acima da faixa escura do papel timbrado
   // (que já tem "www.grupoprimalog.com.br" impresso) — nunca dentro dela,
   // senão o texto cinza ficaria ilegível sobre o fundo escuro e brigaria

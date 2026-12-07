@@ -29,7 +29,7 @@ function assistantContextLabel(screenContext) {
         company.uf,
     };
   }
-  return { kind: "tela", text: ASSISTANT_VIEW_LABELS[view] || "Portal Gestão" };
+  return { kind: "tela", text: ASSISTANT_VIEW_LABELS[view] || "Portal Documental" };
 }
 function ChatDrawer({
   open,

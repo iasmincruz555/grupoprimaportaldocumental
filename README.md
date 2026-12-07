@@ -1,4 +1,4 @@
-# Portal Gestão | Grupoprima
+# Portal Documental | Grupoprima
 
 Portal estático (React 18 via CDN, sem etapa de build) publicado no GitHub Pages. O código está separado em
 **design** (`css/`) e **funcionalidades** (`js/`), sempre carregados pelo `index.html`.
