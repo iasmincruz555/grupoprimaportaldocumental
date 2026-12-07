@@ -17,12 +17,12 @@ function motivoParaTexto(motivo) {
       // Iasmin: "ANTT, que pode ser ANTT ou RNTRC") — mesmo aviso serve
       // pros dois termos, já que é o mesmo documento/órgão emissor.
       match: /\brntrc\b|\bantt\b/i,
-      aviso: "O RNTRC (ANTT) não tem pasta no Portal Documental — costuma ser emitido no site da ANTT.",
+      aviso: "O RNTRC (ANTT) não tem pasta no Portal Gestão — costuma ser emitido no site da ANTT.",
     },
     {
       match: /\bvisa\b/i,
       aviso:
-        "\"Visa\" não tem pasta no Portal Documental — normalmente é emitido pela vigilância sanitária (ANVISA/estadual) ou pela alfândega, dependendo do contexto do pedido.",
+        "\"Visa\" não tem pasta no Portal Gestão — normalmente é emitido pela vigilância sanitária (ANVISA/estadual) ou pela alfândega, dependendo do contexto do pedido.",
     },
   ];
 function avisoFonteExterna(descricao) {
