@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Portal Documental Grupoprima</title>
+  <title>Portal Gestão Grupoprima</title>
   <!-- Fonte Archivo (títulos/números) carregada JÁ NO HEAD, em paralelo com os scripts: antes ela só era
        pedida quando a tela de login montava (via @import dentro do React), então o portal aparecia com a
        fonte padrão e "trocava" de visual segundos depois (2026-10-15). O mount do portal espera essa fonte
@@ -13,23 +13,23 @@
   <link id="fonte-archivo" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&display=swap" media="print" onload="this.media='all'">
 
   <!-- DESIGN — folhas de estilo (a ordem importa: base, login, portal, módulos) -->
-  <link rel="stylesheet" href="css/base.css?v=20261207">
-  <link rel="stylesheet" href="css/login.css?v=20261207">
-  <link rel="stylesheet" href="css/portal/01-tema-e-modo-noturno.css?v=20261207">
-  <link rel="stylesheet" href="css/portal/02-layout-e-menu.css?v=20261207">
-  <link rel="stylesheet" href="css/portal/03-homologacao-abas.css?v=20261207">
-  <link rel="stylesheet" href="css/portal/04-dashboard-e-mapa.css?v=20261207">
-  <link rel="stylesheet" href="css/portal/05-perfil-empresas-e-assistente.css?v=20261207">
-  <link rel="stylesheet" href="css/portal/06-visualizador-e-conferencia.css?v=20261207">
-  <link rel="stylesheet" href="css/portal/07-assistente-e-filtros.css?v=20261207">
-  <link rel="stylesheet" href="css/portal/08-modais-e-homologacao.css?v=20261207">
-  <link rel="stylesheet" href="css/portal/09-financeiro-e-termo-abertura.css?v=20261207">
-  <link rel="stylesheet" href="css/portal/10-mobile-e-responsivo.css?v=20261207">
-  <link rel="stylesheet" href="css/portal/11-viagens-e-logistica.css?v=20261207">
-  <link rel="stylesheet" href="css/modulos/acompanhamento-documental.css?v=20261207">
-  <link rel="stylesheet" href="css/modulos/analise-documental.css?v=20261207">
-  <link rel="stylesheet" href="css/modulos/envio-lote.css?v=20261207">
-  <link rel="stylesheet" href="css/modulos/crm.css?v=20261207">
+  <link rel="stylesheet" href="css/base.css?v=20261207b">
+  <link rel="stylesheet" href="css/login.css?v=20261207b">
+  <link rel="stylesheet" href="css/portal/01-tema-e-modo-noturno.css?v=20261207b">
+  <link rel="stylesheet" href="css/portal/02-layout-e-menu.css?v=20261207b">
+  <link rel="stylesheet" href="css/portal/03-homologacao-abas.css?v=20261207b">
+  <link rel="stylesheet" href="css/portal/04-dashboard-e-mapa.css?v=20261207b">
+  <link rel="stylesheet" href="css/portal/05-perfil-empresas-e-assistente.css?v=20261207b">
+  <link rel="stylesheet" href="css/portal/06-visualizador-e-conferencia.css?v=20261207b">
+  <link rel="stylesheet" href="css/portal/07-assistente-e-filtros.css?v=20261207b">
+  <link rel="stylesheet" href="css/portal/08-modais-e-homologacao.css?v=20261207b">
+  <link rel="stylesheet" href="css/portal/09-financeiro-e-termo-abertura.css?v=20261207b">
+  <link rel="stylesheet" href="css/portal/10-mobile-e-responsivo.css?v=20261207b">
+  <link rel="stylesheet" href="css/portal/11-viagens-e-logistica.css?v=20261207b">
+  <link rel="stylesheet" href="css/modulos/acompanhamento-documental.css?v=20261207b">
+  <link rel="stylesheet" href="css/modulos/analise-documental.css?v=20261207b">
+  <link rel="stylesheet" href="css/modulos/envio-lote.css?v=20261207b">
+  <link rel="stylesheet" href="css/modulos/crm.css?v=20261207b">
 
   <!-- Bibliotecas de terceiros (CDN) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
@@ -57,125 +57,125 @@
   <!-- FUNCIONALIDADE — scripts clássicos carregados em ordem (compartilham o escopo global; não reordene).
        Ao publicar uma alteração, troque o ?v= para forçar o navegador a baixar a versão nova. -->
   <!-- Núcleo (hooks do React, ícones, derivações) -->
-  <script src="js/core/globais-react.js?v=20261207"></script>
-  <script src="js/core/icones.js?v=20261207"></script>
+  <script src="js/core/globais-react.js?v=20261207b"></script>
+  <script src="js/core/icones.js?v=20261207b"></script>
   <!-- Dados de base (empresas, endereços, fila inicial) -->
-  <script src="js/dados/empresas-base.js?v=20261207"></script>
-  <script src="js/dados/enderecos-bases.js?v=20261207"></script>
-  <script src="js/dados/fila-conferencia-inicial.js?v=20261207"></script>
+  <script src="js/dados/empresas-base.js?v=20261207b"></script>
+  <script src="js/dados/enderecos-bases.js?v=20261207b"></script>
+  <script src="js/dados/fila-conferencia-inicial.js?v=20261207b"></script>
   <!-- Núcleo (hooks do React, ícones, derivações) -->
-  <script src="js/core/derivacoes.js?v=20261207"></script>
+  <script src="js/core/derivacoes.js?v=20261207b"></script>
   <!-- Serviços (documentos, sessão, auditoria, banco de dados) -->
-  <script src="js/servicos/documentos.js?v=20261207"></script>
-  <script src="js/servicos/sessao.js?v=20261207"></script>
+  <script src="js/servicos/documentos.js?v=20261207b"></script>
+  <script src="js/servicos/sessao.js?v=20261207b"></script>
   <!-- Assistente -->
-  <script src="js/assistente/consultas-analiticas.js?v=20261207"></script>
+  <script src="js/assistente/consultas-analiticas.js?v=20261207b"></script>
   <!-- Acesso, perfis e usuários -->
-  <script src="js/auth/permissoes.js?v=20261207"></script>
-  <script src="js/auth/acesso-portal.js?v=20261207"></script>
-  <script src="js/auth/usuarios-api.js?v=20261207"></script>
+  <script src="js/auth/permissoes.js?v=20261207b"></script>
+  <script src="js/auth/acesso-portal.js?v=20261207b"></script>
+  <script src="js/auth/usuarios-api.js?v=20261207b"></script>
   <!-- Serviços (documentos, sessão, auditoria, banco de dados) -->
-  <script src="js/servicos/auditoria.js?v=20261207"></script>
-  <script src="js/servicos/banco-de-dados.js?v=20261207"></script>
-  <script src="js/servicos/acoes-documentos.js?v=20261207"></script>
+  <script src="js/servicos/auditoria.js?v=20261207b"></script>
+  <script src="js/servicos/banco-de-dados.js?v=20261207b"></script>
+  <script src="js/servicos/acoes-documentos.js?v=20261207b"></script>
   <!-- Documentos (prévia, ZIP, tipos, extração, versões) -->
-  <script src="js/documentos/previa-office.js?v=20261207"></script>
-  <script src="js/documentos/zip.js?v=20261207"></script>
-  <script src="js/documentos/tipos-de-documento.js?v=20261207"></script>
-  <script src="js/documentos/sinonimos-e-anos.js?v=20261207"></script>
-  <script src="js/documentos/alteracoes-contratuais.js?v=20261207"></script>
-  <script src="js/documentos/extracao-de-campos.js?v=20261207"></script>
-  <script src="js/documentos/titulos.js?v=20261207"></script>
+  <script src="js/documentos/previa-office.js?v=20261207b"></script>
+  <script src="js/documentos/zip.js?v=20261207b"></script>
+  <script src="js/documentos/tipos-de-documento.js?v=20261207b"></script>
+  <script src="js/documentos/sinonimos-e-anos.js?v=20261207b"></script>
+  <script src="js/documentos/alteracoes-contratuais.js?v=20261207b"></script>
+  <script src="js/documentos/extracao-de-campos.js?v=20261207b"></script>
+  <script src="js/documentos/titulos.js?v=20261207b"></script>
   <!-- Assistente -->
-  <script src="js/assistente/interpretacao-de-pedidos.js?v=20261207"></script>
-  <script src="js/assistente/resumo-solicitacao.js?v=20261207"></script>
-  <script src="js/assistente/central-ajuda.js?v=20261207"></script>
-  <script src="js/assistente/consultas-homologacao.js?v=20261207"></script>
+  <script src="js/assistente/interpretacao-de-pedidos.js?v=20261207b"></script>
+  <script src="js/assistente/resumo-solicitacao.js?v=20261207b"></script>
+  <script src="js/assistente/central-ajuda.js?v=20261207b"></script>
+  <script src="js/assistente/consultas-homologacao.js?v=20261207b"></script>
   <!-- Componentes compartilhados -->
-  <script src="js/componentes/apoio.js?v=20261207"></script>
+  <script src="js/componentes/apoio.js?v=20261207b"></script>
   <!-- Telas principais (dashboard, empresas, filtros) -->
-  <script src="js/views/mapa-bases.js?v=20261207"></script>
-  <script src="js/views/dashboard.js?v=20261207"></script>
-  <script src="js/views/filtros.js?v=20261207"></script>
-  <script src="js/views/empresas.js?v=20261207"></script>
-  <script src="js/views/edicao-documento.js?v=20261207"></script>
+  <script src="js/views/mapa-bases.js?v=20261207b"></script>
+  <script src="js/views/dashboard.js?v=20261207b"></script>
+  <script src="js/views/filtros.js?v=20261207b"></script>
+  <script src="js/views/empresas.js?v=20261207b"></script>
+  <script src="js/views/edicao-documento.js?v=20261207b"></script>
   <!-- Documentos (prévia, ZIP, tipos, extração, versões) -->
-  <script src="js/documentos/atualizar-documento.js?v=20261207"></script>
+  <script src="js/documentos/atualizar-documento.js?v=20261207b"></script>
   <!-- Telas principais (dashboard, empresas, filtros) -->
-  <script src="js/views/central-documental-empresa.js?v=20261207"></script>
+  <script src="js/views/central-documental-empresa.js?v=20261207b"></script>
   <!-- Documentos (prévia, ZIP, tipos, extração, versões) -->
-  <script src="js/documentos/historico-versoes.js?v=20261207"></script>
+  <script src="js/documentos/historico-versoes.js?v=20261207b"></script>
   <!-- Assistente -->
-  <script src="js/assistente/cartoes-documento.js?v=20261207"></script>
-  <script src="js/assistente/mensagem-chat.js?v=20261207"></script>
-  <script src="js/assistente/painel-chat.js?v=20261207"></script>
+  <script src="js/assistente/cartoes-documento.js?v=20261207b"></script>
+  <script src="js/assistente/mensagem-chat.js?v=20261207b"></script>
+  <script src="js/assistente/painel-chat.js?v=20261207b"></script>
   <!-- Documentos (prévia, ZIP, tipos, extração, versões) -->
-  <script src="js/documentos/visualizador.js?v=20261207"></script>
+  <script src="js/documentos/visualizador.js?v=20261207b"></script>
   <!-- Homologação -->
-  <script src="js/homologacao/fluxos.js?v=20261207"></script>
-  <script src="js/homologacao/integracao-envio-lote.js?v=20261207"></script>
-  <script src="js/homologacao/utilitarios-e-anexos.js?v=20261207"></script>
-  <script src="js/homologacao/formulario-solicitacao.js?v=20261207"></script>
-  <script src="js/homologacao/detalhe.js?v=20261207"></script>
+  <script src="js/homologacao/fluxos.js?v=20261207b"></script>
+  <script src="js/homologacao/integracao-envio-lote.js?v=20261207b"></script>
+  <script src="js/homologacao/utilitarios-e-anexos.js?v=20261207b"></script>
+  <script src="js/homologacao/formulario-solicitacao.js?v=20261207b"></script>
+  <script src="js/homologacao/detalhe.js?v=20261207b"></script>
   <!-- Fila de conferência -->
-  <script src="js/conferencia/fila-conferencia.js?v=20261207"></script>
+  <script src="js/conferencia/fila-conferencia.js?v=20261207b"></script>
   <!-- Classificação de documentos -->
-  <script src="js/classificacao/pipeline.js?v=20261207"></script>
+  <script src="js/classificacao/pipeline.js?v=20261207b"></script>
   <!-- Sincronização com o Google Drive -->
-  <script src="js/sincronizacao/arquivos-do-drive.js?v=20261207"></script>
-  <script src="js/sincronizacao/sync-view.js?v=20261207"></script>
-  <script src="js/sincronizacao/autodrive-cache.js?v=20261207"></script>
+  <script src="js/sincronizacao/arquivos-do-drive.js?v=20261207b"></script>
+  <script src="js/sincronizacao/sync-view.js?v=20261207b"></script>
+  <script src="js/sincronizacao/autodrive-cache.js?v=20261207b"></script>
   <!-- Documentos (prévia, ZIP, tipos, extração, versões) -->
-  <script src="js/documentos/adicionar-documentacao.js?v=20261207"></script>
+  <script src="js/documentos/adicionar-documentacao.js?v=20261207b"></script>
   <!-- Análise Documental -->
-  <script src="js/analise-documental/servico-e-relatorios.js?v=20261207"></script>
-  <script src="js/analise-documental/componentes.js?v=20261207"></script>
-  <script src="js/analise-documental/telas.js?v=20261207"></script>
+  <script src="js/analise-documental/servico-e-relatorios.js?v=20261207b"></script>
+  <script src="js/analise-documental/componentes.js?v=20261207b"></script>
+  <script src="js/analise-documental/telas.js?v=20261207b"></script>
   <!-- Envio de Documentações em Lote -->
-  <script src="js/envio-lote/constantes-e-badges.js?v=20261207"></script>
-  <script src="js/envio-lote/processamento.js?v=20261207"></script>
-  <script src="js/envio-lote/formulario.js?v=20261207"></script>
-  <script src="js/envio-lote/detalhe.js?v=20261207"></script>
-  <script src="js/envio-lote/lista.js?v=20261207"></script>
+  <script src="js/envio-lote/constantes-e-badges.js?v=20261207b"></script>
+  <script src="js/envio-lote/processamento.js?v=20261207b"></script>
+  <script src="js/envio-lote/formulario.js?v=20261207b"></script>
+  <script src="js/envio-lote/detalhe.js?v=20261207b"></script>
+  <script src="js/envio-lote/lista.js?v=20261207b"></script>
   <!-- Auditoria -->
-  <script src="js/auditoria/tela-auditoria.js?v=20261207"></script>
+  <script src="js/auditoria/tela-auditoria.js?v=20261207b"></script>
   <!-- Acesso, perfis e usuários -->
-  <script src="js/auth/tela-login.js?v=20261207"></script>
-  <script src="js/auth/acesso-pendente.js?v=20261207"></script>
-  <script src="js/auth/primeiro-acesso.js?v=20261207"></script>
-  <script src="js/auth/alterar-senha.js?v=20261207"></script>
-  <script src="js/auth/meu-perfil.js?v=20261207"></script>
-  <script src="js/auth/gerenciar-usuarios.js?v=20261207"></script>
+  <script src="js/auth/tela-login.js?v=20261207b"></script>
+  <script src="js/auth/acesso-pendente.js?v=20261207b"></script>
+  <script src="js/auth/primeiro-acesso.js?v=20261207b"></script>
+  <script src="js/auth/alterar-senha.js?v=20261207b"></script>
+  <script src="js/auth/meu-perfil.js?v=20261207b"></script>
+  <script src="js/auth/gerenciar-usuarios.js?v=20261207b"></script>
   <!-- Informações Financeiras -->
-  <script src="js/financeiro/informacoes-financeiras.js?v=20261207"></script>
+  <script src="js/financeiro/informacoes-financeiras.js?v=20261207b"></script>
   <!-- Termo de Abertura de Projeto -->
-  <script src="js/termo-abertura/regras-e-servico.js?v=20261207"></script>
-  <script src="js/termo-abertura/componentes.js?v=20261207"></script>
-  <script src="js/termo-abertura/detalhe-e-lista.js?v=20261207"></script>
+  <script src="js/termo-abertura/regras-e-servico.js?v=20261207b"></script>
+  <script src="js/termo-abertura/componentes.js?v=20261207b"></script>
+  <script src="js/termo-abertura/detalhe-e-lista.js?v=20261207b"></script>
   <!-- Núcleo (hooks do React, ícones, derivações) -->
-  <script src="js/core/icone-aviao.js?v=20261207"></script>
+  <script src="js/core/icone-aviao.js?v=20261207b"></script>
   <!-- CRM Comercial -->
-  <script src="js/crm/nucleo.js?v=20261207"></script>
-  <script src="js/crm/dados.js?v=20261207"></script>
-  <script src="js/crm/ui-base.js?v=20261207"></script>
-  <script src="js/crm/ui-negocios.js?v=20261207"></script>
-  <script src="js/crm/ui-detalhe.js?v=20261207"></script>
-  <script src="js/crm/ui-areas.js?v=20261207"></script>
-  <script src="js/crm/ui-raiz.js?v=20261207"></script>
+  <script src="js/crm/nucleo.js?v=20261207b"></script>
+  <script src="js/crm/dados.js?v=20261207b"></script>
+  <script src="js/crm/ui-base.js?v=20261207b"></script>
+  <script src="js/crm/ui-negocios.js?v=20261207b"></script>
+  <script src="js/crm/ui-detalhe.js?v=20261207b"></script>
+  <script src="js/crm/ui-areas.js?v=20261207b"></script>
+  <script src="js/crm/ui-raiz.js?v=20261207b"></script>
   <!-- Viagens e Despesas -->
-  <script src="js/viagens/api-e-utilitarios.js?v=20261207"></script>
-  <script src="js/viagens/formulario-e-planilha.js?v=20261207"></script>
-  <script src="js/viagens/componentes.js?v=20261207"></script>
-  <script src="js/viagens/solicitacao-e-acoes.js?v=20261207"></script>
-  <script src="js/viagens/detalhe.js?v=20261207"></script>
-  <script src="js/viagens/tela.js?v=20261207"></script>
+  <script src="js/viagens/api-e-utilitarios.js?v=20261207b"></script>
+  <script src="js/viagens/formulario-e-planilha.js?v=20261207b"></script>
+  <script src="js/viagens/componentes.js?v=20261207b"></script>
+  <script src="js/viagens/solicitacao-e-acoes.js?v=20261207b"></script>
+  <script src="js/viagens/detalhe.js?v=20261207b"></script>
+  <script src="js/viagens/tela.js?v=20261207b"></script>
   <!-- Informações Logísticas -->
-  <script src="js/logistica/informacoes-logisticas.js?v=20261207"></script>
+  <script src="js/logistica/informacoes-logisticas.js?v=20261207b"></script>
   <!-- Acompanhamento Documental -->
-  <script src="js/acompanhamento/acompanhamento-documental.js?v=20261207"></script>
+  <script src="js/acompanhamento/acompanhamento-documental.js?v=20261207b"></script>
   <!-- Aplicação (componente raiz) -->
-  <script src="js/app/portal.js?v=20261207"></script>
+  <script src="js/app/portal.js?v=20261207b"></script>
   <!-- Ponto de entrada -->
-  <script src="js/main.js?v=20261207"></script>
+  <script src="js/main.js?v=20261207b"></script>
 </body>
 </html>
