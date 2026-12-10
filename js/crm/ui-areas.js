@@ -107,7 +107,7 @@ function CrmConcluirModal({ ctx, atividade, onClose }) {
         h(
           "div",
           { className: "crm-sec" },
-          h("label", { style: { display: "flex", gap: 8, alignItems: "center", fontWeight: 700, fontSize: 13 } }, h("input", { type: "checkbox", checked: agendar, onChange: (e) => setAgendar(e.target.checked), "data-testid": "crm-agendar-proxima" }), "Agendar a próxima ação deste negócio"),
+          h("label", { style: { display: "flex", gap: 8, alignItems: "center", fontWeight: 700, fontSize: 14 } }, h("input", { type: "checkbox", checked: agendar, onChange: (e) => setAgendar(e.target.checked), "data-testid": "crm-agendar-proxima" }), "Agendar a próxima ação deste negócio"),
           agendar &&
             h(
               React.Fragment,
@@ -186,7 +186,8 @@ function CrmEmpresaModal({ ctx, empresa, onClose }) {
     if (salvando) return;
     const ve = crmValidarEmpresa(v);
     if (ve) return setErro(ve);
-    const dup = crmAcharEmpresaDuplicada(ctx.empresas, v, empresa && empresa.id);
+    const mudouIdentidade = !empresa || crmDigitos(empresa.cnpj) !== crmDigitos(v.cnpj) || crmNomeEmpresaChave(empresa.razaoSocial) !== crmNomeEmpresaChave(v.razaoSocial) || crmNomeEmpresaChave(empresa.nomeFantasia) !== crmNomeEmpresaChave(v.nomeFantasia);
+    const dup = mudouIdentidade ? crmAcharEmpresaDuplicada(ctx.empresas, v, empresa && empresa.id) : null; // editar outros campos de uma empresa já existente não esbarra em duplicidade antiga
     if (dup) return setErro({ campo: "razaoSocial", msg: `Já existe a empresa “${crmNomeEmpresa(dup)}” cadastrada.` });
     setSalvando(true);
     const r = await ctx.ops.salvarEmpresa({ editando: empresa, v: { ...v, cnpj: crmDigitos(v.cnpj), site: crmNormalizarUrl(v.site) } });
@@ -270,7 +271,7 @@ function CrmAreaEmpresas({ ctx }) {
                 return h(
                   "tr",
                   { key: e.id, "data-testid": "crm-linha-empresa" },
-                  h("td", null, h("b", null, crmNomeEmpresa(e)), e.razaoSocial && e.nomeFantasia && e.razaoSocial !== e.nomeFantasia ? h("div", { style: { fontSize: 11.5, color: "var(--carvao)" } }, e.razaoSocial) : null),
+                  h("td", null, h("b", null, crmNomeEmpresa(e)), e.razaoSocial && e.nomeFantasia && e.razaoSocial !== e.nomeFantasia ? h("div", { style: { fontSize: 12.5, color: "var(--carvao)" } }, e.razaoSocial) : null),
                   h("td", null, e.cnpj ? crmFormatarCnpj(e.cnpj) : "—"),
                   h("td", null, e.segmento || "—"),
                   h("td", null, [e.cidade, e.uf].filter(Boolean).join("/") || "—"),
@@ -342,7 +343,7 @@ function CrmAreaLeadsContatos({ ctx }) {
                       h(
                         "tr",
                         { key: n.id, className: "clicavel", onClick: () => ctx.abrirNegocio(n.id) },
-                        h("td", null, h("b", null, crmNomeEmpresa(ctx.empresaPorId[n.empresaId])), h("div", { style: { fontSize: 11.5, color: "var(--carvao)" } }, n.titulo)),
+                        h("td", null, h("b", null, crmNomeEmpresa(ctx.empresaPorId[n.empresaId])), h("div", { style: { fontSize: 12.5, color: "var(--carvao)" } }, n.titulo)),
                         h("td", null, crmNomeContato(ctx.contatoPorId[n.contatoId])),
                         h("td", null, n.origem || "—"),
                         h("td", null, n.responsavel ? n.responsavel.nome : "—"),
@@ -444,15 +445,15 @@ function CrmAreaVisaoGeral({ ctx }) {
       h("div", { className: "crm-grafico" }, h("h3", null, "Por responsável"), h("p", null, "Negócios abertos e encerrados no período"), h(CrmBarras, { itens: ind.porResponsavel.map((r) => ({ chave: r.chave, rotulo: r.rotulo, valor: r.abertos })), formatar: (i) => { const r = ind.porResponsavel.find((x) => x.chave === i.chave); return `${r.abertos} abertos · ${r.ganhos} ganhos · ${r.perdidos} perdidos`; }, vazio: "Sem negócios." })),
       h("div", { className: "crm-grafico" }, h("h3", null, "Evolução por período"), h("p", null, "Novos, ganhos e perdidos por mês"), h(CrmColunas, { dados: ind.evolucao, series: [{ chave: "novos", rotulo: "Novos", cor: "#2E7DA6" }, { chave: "ganhos", rotulo: "Ganhos", cor: "#1F7A44" }, { chave: "perdidos", rotulo: "Perdidos", cor: "#D64545" }] })),
       h("div", { className: "crm-grafico" }, h("h3", null, "Origem dos leads"), h("p", null, "Negócios criados no período"), h(CrmBarras, { itens: ind.porOrigem.map((o) => ({ chave: o.chave, rotulo: o.rotulo, valor: o.qtd })), formatar: (i) => { const o = ind.porOrigem.find((x) => x.chave === i.chave); return `${o.qtd} (${o.ganhos} ganhos)`; }, cor: "#6B9AD1", vazio: "Sem negócios criados no período." })),
-      h("div", { className: "crm-grafico" }, h("h3", null, "Ganhos x perdidos"), h("p", null, "Negócios encerrados no período"), h(CrmRosca, { centro: pct, partes: [{ chave: "g", rotulo: "Ganhos", valor: ind.ganhos, cor: "#1F7A44" }, { chave: "p", rotulo: "Perdidos", valor: ind.perdidos, cor: "#D64545" }] }), ind.motivosPerda.length > 0 && h("div", { style: { marginTop: 14 } }, h("div", { style: { fontSize: 12, fontWeight: 700, marginBottom: 6 } }, "Principais motivos de perda"), h(CrmBarras, { itens: ind.motivosPerda.slice(0, 5).map((m) => ({ chave: m.chave, rotulo: m.rotulo, valor: m.qtd })), formatar: (i) => i.valor, cor: "#D64545" }))),
+      h("div", { className: "crm-grafico" }, h("h3", null, "Ganhos x perdidos"), h("p", null, "Negócios encerrados no período"), h(CrmRosca, { centro: pct, partes: [{ chave: "g", rotulo: "Ganhos", valor: ind.ganhos, cor: "#1F7A44" }, { chave: "p", rotulo: "Perdidos", valor: ind.perdidos, cor: "#D64545" }] }), ind.motivosPerda.length > 0 && h("div", { style: { marginTop: 14 } }, h("div", { style: { fontSize: 13, fontWeight: 700, marginBottom: 6 } }, "Principais motivos de perda"), h(CrmBarras, { itens: ind.motivosPerda.slice(0, 5).map((m) => ({ chave: m.chave, rotulo: m.rotulo, valor: m.qtd })), formatar: (i) => i.valor, cor: "#D64545" }))),
     ),
     h(
       "div",
       { className: "crm-lembretes", "data-testid": "crm-lembretes" },
-      h("div", { className: "crm-grafico" }, h("h3", { style: { color: "var(--crm-bad)" } }, `Atividades atrasadas (${ind.atividadesAtrasadas})`), lemb.atrasadas.length === 0 ? h("div", { style: { fontSize: 13, color: "var(--carvao)" } }, "Nada atrasado. Ótimo!") : lemb.atrasadas.map((a) => { const n = ctx.negocioPorId[a.negocioId]; return item(a.id, a.titulo, `${n ? crmNomeEmpresa(ctx.empresaPorId[n.empresaId]) + " · " : ""}${crmDataBr(a.prazo || a.data)}`, () => (n ? ctx.abrirNegocio(n.id) : ctx.irPara("atividades"))); })),
-      h("div", { className: "crm-grafico" }, h("h3", { style: { color: "var(--crm-warn)" } }, `Para hoje (${ind.atividadesHoje})`), lemb.hoje.length === 0 ? h("div", { style: { fontSize: 13, color: "var(--carvao)" } }, "Nenhuma atividade para hoje.") : lemb.hoje.map((a) => { const n = ctx.negocioPorId[a.negocioId]; return item(a.id, a.titulo, `${n ? crmNomeEmpresa(ctx.empresaPorId[n.empresaId]) + " · " : ""}${a.hora || "sem horário"}`, () => (n ? ctx.abrirNegocio(n.id) : ctx.irPara("atividades"))); })),
-      h("div", { className: "crm-grafico" }, h("h3", null, `Sem próxima atividade (${ind.semProximaAtividade})`), ind.listaSemProxima.length === 0 ? h("div", { style: { fontSize: 13, color: "var(--carvao)" } }, "Todos os negócios abertos têm próxima ação.") : ind.listaSemProxima.slice(0, 8).map((n) => item(n.id, crmNomeEmpresa(ctx.empresaPorId[n.empresaId]), n.titulo, () => ctx.abrirNegocio(n.id)))),
-      h("div", { className: "crm-grafico" }, h("h3", null, `Sem movimentação há ${CRM_DIAS_PARADO_PADRAO}+ dias (${lemb.parados.length})`), lemb.parados.length === 0 ? h("div", { style: { fontSize: 13, color: "var(--carvao)" } }, "Nenhum negócio parado.") : lemb.parados.map((n) => item(n.id, crmNomeEmpresa(ctx.empresaPorId[n.empresaId]), `${crmDiasSemMovimentacao(n, ctx.hoje)} dias · ${crmNomeEtapa(ctx.config, n.funilId, n.etapaId)}`, () => ctx.abrirNegocio(n.id)))),
+      h("div", { className: "crm-grafico" }, h("h3", { style: { color: "var(--crm-bad)" } }, `Atividades atrasadas (${ind.atividadesAtrasadas})`), lemb.atrasadas.length === 0 ? h("div", { style: { fontSize: 14, color: "var(--carvao)" } }, "Nada atrasado. Ótimo!") : lemb.atrasadas.map((a) => { const n = ctx.negocioPorId[a.negocioId]; return item(a.id, a.titulo, `${n ? crmNomeEmpresa(ctx.empresaPorId[n.empresaId]) + " · " : ""}${crmDataBr(a.prazo || a.data)}`, () => (n ? ctx.abrirNegocio(n.id) : ctx.irPara("atividades"))); })),
+      h("div", { className: "crm-grafico" }, h("h3", { style: { color: "var(--crm-warn)" } }, `Para hoje (${ind.atividadesHoje})`), lemb.hoje.length === 0 ? h("div", { style: { fontSize: 14, color: "var(--carvao)" } }, "Nenhuma atividade para hoje.") : lemb.hoje.map((a) => { const n = ctx.negocioPorId[a.negocioId]; return item(a.id, a.titulo, `${n ? crmNomeEmpresa(ctx.empresaPorId[n.empresaId]) + " · " : ""}${a.hora || "sem horário"}`, () => (n ? ctx.abrirNegocio(n.id) : ctx.irPara("atividades"))); })),
+      h("div", { className: "crm-grafico" }, h("h3", null, `Sem próxima atividade (${ind.semProximaAtividade})`), ind.listaSemProxima.length === 0 ? h("div", { style: { fontSize: 14, color: "var(--carvao)" } }, "Todos os negócios abertos têm próxima ação.") : ind.listaSemProxima.slice(0, 8).map((n) => item(n.id, crmNomeEmpresa(ctx.empresaPorId[n.empresaId]), n.titulo, () => ctx.abrirNegocio(n.id)))),
+      h("div", { className: "crm-grafico" }, h("h3", null, `Sem movimentação há ${CRM_DIAS_PARADO_PADRAO}+ dias (${lemb.parados.length})`), lemb.parados.length === 0 ? h("div", { style: { fontSize: 14, color: "var(--carvao)" } }, "Nenhum negócio parado.") : lemb.parados.map((n) => item(n.id, crmNomeEmpresa(ctx.empresaPorId[n.empresaId]), `${crmDiasSemMovimentacao(n, ctx.hoje)} dias · ${crmNomeEtapa(ctx.config, n.funilId, n.etapaId)}`, () => ctx.abrirNegocio(n.id)))),
     ),
   );
 }

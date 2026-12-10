@@ -22,7 +22,7 @@ function aguardarFonteArchivo() {
       folhaPronta
         .then(() =>
           document.fonts && document.fonts.load
-            ? Promise.all([document.fonts.load("900 16px Archivo"), document.fonts.load("700 16px Archivo")])
+            ? Promise.all([document.fonts.load("900 16px Archivo"), document.fonts.load("700 16px Archivo"), document.fonts.load("400 14px Inter"), document.fonts.load("600 14px Inter")])
             : null,
         )
         .then(fim, fim);

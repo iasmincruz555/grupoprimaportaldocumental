@@ -6,7 +6,7 @@ function CrmConfirmModal({ titulo, texto, rotulo, perigo, onConfirm, onClose, ch
   return h(
     CrmModal,
     { titulo, onClose, tamanho: "sm" },
-    h("p", { style: { margin: 0, fontSize: 13.5, lineHeight: 1.5 } }, texto),
+    h("p", { style: { margin: 0, fontSize: 14, lineHeight: 1.5 } }, texto),
     children,
     h(
       "div",
@@ -109,7 +109,7 @@ function CrmConfigModal({ ctx, onClose }) {
         "div",
         { style: { display: "flex", flexDirection: "column", gap: 12 } },
         h("div", { className: "crm-toolbar", style: { margin: 0 } }, h("select", { className: "crm-select", value: funil.id, onChange: (e) => setFunilSel(e.target.value), "aria-label": "Funil" }, funis.map((f) => h("option", { key: f.id, value: f.id }, f.nome + (f.ativo === false ? " (inativo)" : "")))), h("button", { className: "crm-btn crm-btn-sm", "data-testid": "crm-cfg-novo-funil", onClick: addFunil }, h(Plus, { size: 13 }), " Novo funil")),
-        h("div", { className: "crm-grid2" }, h(CrmCampo, { rotulo: "Nome do funil" }, h("input", { className: "crm-input", value: funil.nome, onChange: (e) => setFunil({ nome: e.target.value }), "data-testid": "crm-cfg-funil-nome" })), h("label", { style: { display: "flex", gap: 8, alignItems: "center", fontSize: 13, paddingTop: 20 } }, h("input", { type: "checkbox", checked: funil.ativo !== false, onChange: (e) => setFunil({ ativo: e.target.checked }) }), "Funil ativo (aparece ao criar negócios)")),
+        h("div", { className: "crm-grid2" }, h(CrmCampo, { rotulo: "Nome do funil" }, h("input", { className: "crm-input", value: funil.nome, onChange: (e) => setFunil({ nome: e.target.value }), "data-testid": "crm-cfg-funil-nome" })), h("label", { style: { display: "flex", gap: 8, alignItems: "center", fontSize: 14, paddingTop: 20 } }, h("input", { type: "checkbox", checked: funil.ativo !== false, onChange: (e) => setFunil({ ativo: e.target.checked }) }), "Funil ativo (aparece ao criar negócios)")),
         h("div", null, funil.etapas.map((e, i) => {
           const abertas = funil.etapas.filter((x) => !x.tipo);
           const idx = abertas.findIndex((x) => x.id === e.id);
@@ -118,8 +118,8 @@ function CrmConfigModal({ ctx, onClose }) {
             { key: e.id, className: "crm-etapa-row" + (e.ativa === false ? " inativa" : ""), "data-testid": "crm-cfg-etapa" },
             h("span", { style: { display: "flex", gap: 2 } }, !e.tipo ? h(React.Fragment, null, h("button", { className: "crm-btn crm-btn-sm crm-btn-ghost", disabled: idx <= 0, "aria-label": "Subir etapa", onClick: () => mover(e.id, -1) }, h(LgArrowUp, { size: 13 })), h("button", { className: "crm-btn crm-btn-sm crm-btn-ghost", disabled: idx >= abertas.length - 1, "aria-label": "Descer etapa", onClick: () => mover(e.id, 1) }, h(LgArrowDown, { size: 13 }))) : null),
             h("input", { className: "crm-input", value: e.nome, "aria-label": "Nome da etapa", onChange: (ev) => setEtapa(e.id, { nome: ev.target.value }) }),
-            h("span", { style: { fontSize: 12, color: "var(--carvao)" } }, e.tipo === "ganho" ? "Etapa final: ganho" : e.tipo === "perdido" ? "Etapa final: perdido" : e.marco === "proposta" ? "Conta como proposta enviada" : e.marco === "negociacao" ? "Conta como em negociação" : ""),
-            !e.tipo ? h("label", { style: { fontSize: 12.5, display: "flex", gap: 6, alignItems: "center" } }, h("input", { type: "checkbox", checked: e.ativa !== false, onChange: (ev) => setEtapa(e.id, { ativa: ev.target.checked }) }), "Ativa") : h("span", null),
+            h("span", { style: { fontSize: 13, color: "var(--carvao)" } }, e.tipo === "ganho" ? "Etapa final: ganho" : e.tipo === "perdido" ? "Etapa final: perdido" : e.marco === "proposta" ? "Conta como proposta enviada" : e.marco === "negociacao" ? "Conta como em negociação" : ""),
+            !e.tipo ? h("label", { style: { fontSize: 13, display: "flex", gap: 6, alignItems: "center" } }, h("input", { type: "checkbox", checked: e.ativa !== false, onChange: (ev) => setEtapa(e.id, { ativa: ev.target.checked }) }), "Ativa") : h("span", null),
           );
         })),
         h("div", null, h("button", { className: "crm-btn crm-btn-sm", "data-testid": "crm-cfg-nova-etapa", onClick: addEtapa }, h(Plus, { size: 13 }), " Adicionar etapa")),
@@ -129,7 +129,7 @@ function CrmConfigModal({ ctx, onClose }) {
       h(
         "div",
         { style: { display: "flex", flexDirection: "column", gap: 8 } },
-        motivos.map((m, i) => h("div", { key: m.id, className: "crm-etapa-row", style: { gridTemplateColumns: "1fr auto" } }, h("input", { className: "crm-input", value: m.nome, "aria-label": "Motivo", onChange: (e) => setMotivos(motivos.map((x, j) => (j === i ? { ...x, nome: e.target.value } : x))) }), h("label", { style: { fontSize: 12.5, display: "flex", gap: 6, alignItems: "center" } }, h("input", { type: "checkbox", checked: m.ativo !== false, onChange: (e) => setMotivos(motivos.map((x, j) => (j === i ? { ...x, ativo: e.target.checked } : x))) }), "Ativo"))),
+        motivos.map((m, i) => h("div", { key: m.id, className: "crm-etapa-row", style: { gridTemplateColumns: "1fr auto" } }, h("input", { className: "crm-input", value: m.nome, "aria-label": "Motivo", onChange: (e) => setMotivos(motivos.map((x, j) => (j === i ? { ...x, nome: e.target.value } : x))) }), h("label", { style: { fontSize: 13, display: "flex", gap: 6, alignItems: "center" } }, h("input", { type: "checkbox", checked: m.ativo !== false, onChange: (e) => setMotivos(motivos.map((x, j) => (j === i ? { ...x, ativo: e.target.checked } : x))) }), "Ativo"))),
         h("div", null, h("button", { className: "crm-btn crm-btn-sm", onClick: () => setMotivos([...motivos, { id: crmUid("m"), nome: "Novo motivo", ativo: true }]) }, h(Plus, { size: 13 }), " Adicionar motivo")),
       ),
     aba === "listas" &&
@@ -137,7 +137,7 @@ function CrmConfigModal({ ctx, onClose }) {
         "div",
         { style: { display: "flex", flexDirection: "column", gap: 12 } },
         h("div", { className: "crm-grid3" }, linhaLista("origens", "Origens do lead"), linhaLista("tiposOperacao", "Tipos de operação"), linhaLista("segmentos", "Segmentos")),
-        h("div", { className: "crm-field" }, h("span", null, "Etiquetas"), listas.etiquetas.map((t, i) => h("div", { key: t.id, className: "crm-etapa-row", style: { gridTemplateColumns: "1fr 54px auto" } }, h("input", { className: "crm-input", value: t.nome, "aria-label": "Etiqueta", onChange: (e) => setListas({ ...listas, etiquetas: listas.etiquetas.map((x, j) => (j === i ? { ...x, nome: e.target.value } : x)) }) }), h("input", { type: "color", value: t.cor || "#5C5F61", "aria-label": "Cor", style: { width: 44, height: 34, border: "none", background: "none" }, onChange: (e) => setListas({ ...listas, etiquetas: listas.etiquetas.map((x, j) => (j === i ? { ...x, cor: e.target.value } : x)) }) }), h("label", { style: { fontSize: 12.5, display: "flex", gap: 6, alignItems: "center" } }, h("input", { type: "checkbox", checked: t.ativo !== false, onChange: (e) => setListas({ ...listas, etiquetas: listas.etiquetas.map((x, j) => (j === i ? { ...x, ativo: e.target.checked } : x)) }) }), "Ativa"))), h("div", null, h("button", { className: "crm-btn crm-btn-sm", onClick: () => setListas({ ...listas, etiquetas: [...listas.etiquetas, { id: crmUid("t"), nome: "Nova etiqueta", cor: "#5C5F61", ativo: true }] }) }, h(Plus, { size: 13 }), " Adicionar etiqueta"))),
+        h("div", { className: "crm-field" }, h("span", null, "Etiquetas"), listas.etiquetas.map((t, i) => h("div", { key: t.id, className: "crm-etapa-row", style: { gridTemplateColumns: "1fr 54px auto" } }, h("input", { className: "crm-input", value: t.nome, "aria-label": "Etiqueta", onChange: (e) => setListas({ ...listas, etiquetas: listas.etiquetas.map((x, j) => (j === i ? { ...x, nome: e.target.value } : x)) }) }), h("input", { type: "color", value: t.cor || "#5C5F61", "aria-label": "Cor", style: { width: 44, height: 34, border: "none", background: "none" }, onChange: (e) => setListas({ ...listas, etiquetas: listas.etiquetas.map((x, j) => (j === i ? { ...x, cor: e.target.value } : x)) }) }), h("label", { style: { fontSize: 13, display: "flex", gap: 6, alignItems: "center" } }, h("input", { type: "checkbox", checked: t.ativo !== false, onChange: (e) => setListas({ ...listas, etiquetas: listas.etiquetas.map((x, j) => (j === i ? { ...x, ativo: e.target.checked } : x)) }) }), "Ativa"))), h("div", null, h("button", { className: "crm-btn crm-btn-sm", onClick: () => setListas({ ...listas, etiquetas: [...listas.etiquetas, { id: crmUid("t"), nome: "Nova etiqueta", cor: "#5C5F61", ativo: true }] }) }, h(Plus, { size: 13 }), " Adicionar etiqueta"))),
       ),
     h(CrmErro, { msg: erro }),
     h("div", { className: "crm-form-actions" }, h("button", { className: "crm-btn", onClick: onClose }, "Cancelar"), h("button", { className: "crm-btn crm-btn-primary", disabled: salvando, "data-testid": "crm-cfg-salvar", onClick: salvar }, salvando ? "Salvando…" : "Salvar configuração")),
@@ -195,9 +195,8 @@ function CrmView({ currentUser, onNotify, onView, onIniciarHomologacao, onIrPara
     return () => clearInterval(t);
   }, []);
   useEffect(() => {
-    if (!admin) return;
     let vivo = true;
-    listUsersDb().then((l) => {
+    listarResponsaveisCrm().then((l) => {
       if (vivo) setUsuarios(l);
     });
     return () => {
@@ -232,8 +231,18 @@ function CrmView({ currentUser, onNotify, onView, onIniciarHomologacao, onIrPara
     }
     return Object.values(mapa).sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
   }, [usuarios, negocios, currentUser, admin]);
+  /** destinosResponsavel: todos os usuários ativos que podem receber um negócio (Administrador e Comercial) — vale para qualquer perfil. */
+  const destinosResponsavel = useMemo(() => {
+    const mapa = {};
+    const add = (u) => {
+      if (u && u.email) mapa[String(u.email).toLowerCase()] = { nome: u.nome || u.email, email: u.email };
+    };
+    add(currentUser);
+    usuarios.filter((u) => (u.status === "ativo" || u.ativo) && ["admin", "comercial", "administrador"].includes(u.perfil)).forEach(add);
+    return Object.values(mapa).sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+  }, [usuarios, currentUser]);
   const eu = crmUsuarioRef(currentUser);
-  const refResp = (email) => responsaveis.find((u) => String(u.email).toLowerCase() === String(email || "").toLowerCase()) || eu;
+  const refResp = (email) => destinosResponsavel.find((u) => String(u.email).toLowerCase() === String(email || "").toLowerCase()) || eu;
   const ctxEntidades = (extra) => ({
     etiquetas: config.listas.etiquetas,
     nomeEmpresa: (id) => crmNomeEmpresa(empresaPorId[id]),
@@ -266,16 +275,24 @@ function CrmView({ currentUser, onNotify, onView, onIniciarHomologacao, onIrPara
       if (!principalId && idsContatos.length) principalId = idsContatos[0];
       const nomeEmp = crmNomeEmpresa(empresa.novo || empresaPorId[empresaId]);
       const titulo = f.titulo.trim() || (f.tipoOperacao ? `${nomeEmp} — ${f.tipoOperacao}` : nomeEmp);
-      const resp = admin ? refResp(f.responsavelEmail) : eu;
+      const resp = refResp(f.responsavelEmail);
       let negocio;
+      let transferidoPara = null;
       if (editando) {
-        const base = { ...editando, titulo, valor: f.valor, previsaoFechamento: f.previsao || null, origem: f.origem, tipoOperacao: f.tipoOperacao, observacoes: f.observacoes.trim(), etiquetas: f.etiquetas, empresaId, contatoId: principalId, contatosIds: idsContatos, responsavel: admin ? resp : editando.responsavel, atualizadoEm: agora };
+        const base = { ...editando, titulo, valor: f.valor, previsaoFechamento: f.previsao || null, origem: f.origem, tipoOperacao: f.tipoOperacao, observacoes: f.observacoes.trim(), etiquetas: f.etiquetas, empresaId, contatoId: principalId, contatosIds: idsContatos, responsavel: resp, atualizadoEm: agora };
         const novoCtx = ctxEntidades({ nomeEmpresa: (id) => (id === empresaId && empresa.novo ? nomeEmp : crmNomeEmpresa(empresaPorId[id])) });
         const ev = crmEventosDeAlteracao(editando, base, novoCtx, currentUser);
         if (ev.length === 0 && JSON.stringify(idsContatos) === JSON.stringify(editando.contatosIds || [])) {
           return { ok: true, negocio: editando };
         }
         negocio = { ...base, historico: [...(editando.historico || []), ...ev], ultimaMovimentacaoEm: agora };
+        if (!crmMesmoUsuario(editando.responsavel, resp)) {
+          // transferência: as atividades ainda pendentes deste negócio passam para o novo responsável (as concluídas ficam no histórico)
+          atividades
+            .filter((a) => a.negocioId === editando.id && a.status === "agendada" && !crmMesmoUsuario(a.responsavel, resp))
+            .forEach((a) => itens.push(["atividades", { ...a, responsavel: resp, atualizadoEm: agora }]));
+          transferidoPara = resp;
+        }
       } else {
         const funilN = crmFunilPorId(config, f.funilId);
         const et = crmEtapaPorId(funilN, f.etapaId) || crmPrimeiraEtapaAberta(funilN);
@@ -307,7 +324,8 @@ function CrmView({ currentUser, onNotify, onView, onIniciarHomologacao, onIrPara
       itens.push(["negocios", negocio]);
       const r = await salvarVarios(itens);
       if (!r.ok) return { ok: false };
-      notify(editando ? "Negócio atualizado." : "Negócio criado.", "info");
+      if (transferidoPara && !admin) notify(`Negócio transferido para ${transferidoPara.nome}. Ele deixa de aparecer na sua lista.`, "info");
+      else notify(editando ? "Negócio atualizado." : "Negócio criado.", "info");
       return { ok: true, negocio };
     },
     async moverEtapa(n, etapaId) {
@@ -489,7 +507,7 @@ function CrmView({ currentUser, onNotify, onView, onIniciarHomologacao, onIrPara
   }
   const ctx = {
     config, currentUser, admin, hoje, funilId, setFunilId: setFunilIdSel,
-    negocios, empresas, contatos, atividades, empresaPorId, contatoPorId, negocioPorId, proxima, responsaveis,
+    negocios, empresas, contatos, atividades, empresaPorId, contatoPorId, negocioPorId, proxima, responsaveis, destinosResponsavel,
     ops, ui, moverPara, onView, onNotify: notify, salvarConfig,
     abrirNegocio: (id) => setNegocioId(id),
     voltar: () => setNegocioId(null),

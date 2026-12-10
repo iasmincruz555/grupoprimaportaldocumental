@@ -32,7 +32,7 @@ function CrmAtividadeLinha({ ctx, a, mostrarNegocio }) {
         con ? h("span", null, crmNomeContato(con)) : null,
         mostrarNegocio && neg ? h("button", { type: "button", className: "crm-btn crm-btn-ghost crm-btn-sm", style: { padding: 0, textDecoration: "underline" }, onClick: () => ctx.abrirNegocio(neg.id) }, crmNomeEmpresa(ctx.empresaPorId[neg.empresaId]) + " — " + neg.titulo) : null,
       ),
-      a.descricao ? h("div", { style: { fontSize: 12.5, color: "var(--carvao)", marginTop: 3, whiteSpace: "pre-wrap" } }, a.descricao) : null,
+      a.descricao ? h("div", { style: { fontSize: 13, color: "var(--carvao)", marginTop: 3, whiteSpace: "pre-wrap" } }, a.descricao) : null,
       a.resultado ? h("div", { className: "crm-tl-nota" }, "Resultado: " + a.resultado) : null,
     ),
     pendente && pode
@@ -85,7 +85,7 @@ function CrmArquivosAba({ ctx, negocio, podeEditar }) {
         { style: { marginBottom: 12 } },
         h("input", { ref: inputRef, type: "file", multiple: true, style: { display: "none" }, onChange: escolher, "data-testid": "crm-input-arquivo" }),
         h("button", { type: "button", className: "crm-btn", disabled: enviando, onClick: () => inputRef.current && inputRef.current.click() }, h(UploadCloud, { size: 14 }), enviando ? " Enviando…" : " Anexar arquivos"),
-        h("span", { style: { fontSize: 12, color: "var(--carvao)", marginLeft: 10 } }, "Propostas, cotações, contratos, apresentações (até 20 MB cada)."),
+        h("span", { style: { fontSize: 13, color: "var(--carvao)", marginLeft: 10 } }, "Propostas, cotações, contratos, apresentações (até 20 MB cada)."),
       ),
     anexos.length === 0
       ? h("div", { className: "crm-vazio" }, "Nenhum arquivo anexado.")
@@ -93,7 +93,7 @@ function CrmArquivosAba({ ctx, negocio, podeEditar }) {
           h(
             "div",
             { key: a.id, className: "crm-arquivo", "data-testid": "crm-arquivo" },
-            h("div", null, h("b", null, a.nome), h("div", { style: { fontSize: 11.5, color: "var(--carvao)" } }, `${a.tamanho ? formatBytes(a.tamanho) + " · " : ""}${a.enviadoPor || "—"} · ${crmDataHoraBr(a.enviadoEm)}${a.armazenamentoPendente ? " · salvo só nesta sessão" : ""}`)),
+            h("div", null, h("b", null, a.nome), h("div", { style: { fontSize: 12.5, color: "var(--carvao)" } }, `${a.tamanho ? formatBytes(a.tamanho) + " · " : ""}${a.enviadoPor || "—"} · ${crmDataHoraBr(a.enviadoEm)}${a.armazenamentoPendente ? " · salvo só nesta sessão" : ""}`)),
             h(
               "div",
               { style: { display: "flex", gap: 6 } },
@@ -147,7 +147,7 @@ function CrmNegocioDetalhe({ ctx, negocioId }) {
         "div",
         null,
         h("h2", null, crmNomeEmpresa(emp)),
-        h("div", { style: { display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", color: "var(--carvao)", fontSize: 13 } }, h("span", null, n.titulo), h("span", { className: "crm-pill " + (aberto ? "aberto" : n.status) }, aberto ? crmNomeEtapa(ctx.config, n.funilId, n.etapaId) : n.status === "ganho" ? "Ganho" : "Perdido"), sit ? h(CrmIndicadorAtividade, { situacao: sit }) : null),
+        h("div", { style: { display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", color: "var(--carvao)", fontSize: 14 } }, h("span", null, n.titulo), h("span", { className: "crm-pill " + (aberto ? "aberto" : n.status) }, aberto ? crmNomeEtapa(ctx.config, n.funilId, n.etapaId) : n.status === "ganho" ? "Ganho" : "Perdido"), sit ? h(CrmIndicadorAtividade, { situacao: sit }) : null),
       ),
       h(
         "div",
@@ -209,7 +209,7 @@ function CrmNegocioDetalhe({ ctx, negocioId }) {
           { className: "crm-painel" },
           h("h3", null, "Contatos"),
           contatosIds.length === 0
-            ? h("div", { style: { fontSize: 13, color: "var(--carvao)" } }, "Nenhum contato vinculado.")
+            ? h("div", { style: { fontSize: 14, color: "var(--carvao)" } }, "Nenhum contato vinculado.")
             : contatosIds.map((id) => {
                 const c = ctx.contatoPorId[id];
                 if (!c) return null;
@@ -230,7 +230,7 @@ function CrmNegocioDetalhe({ ctx, negocioId }) {
               "div",
               { className: "crm-painel", "data-testid": "crm-homologacao-vinculada" },
               h("h3", null, "Homologação vinculada"),
-              h("div", { style: { fontSize: 13, display: "flex", flexDirection: "column", gap: 8 } }, h("span", null, `Iniciada em ${crmDataBr(n.homologacao.criadoEm)} por ${n.homologacao.criadoPor || "—"}.`), h("button", { className: "crm-btn crm-btn-sm", onClick: () => ctx.abrirHomologacao(n.homologacao.id) }, "Abrir na Homologação")),
+              h("div", { style: { fontSize: 14, display: "flex", flexDirection: "column", gap: 8 } }, h("span", null, `Iniciada em ${crmDataBr(n.homologacao.criadoEm)} por ${n.homologacao.criadoPor || "—"}.`), h("button", { className: "crm-btn crm-btn-sm", onClick: () => ctx.abrirHomologacao(n.homologacao.id) }, "Abrir na Homologação")),
             )
           : null,
       ),
@@ -273,7 +273,7 @@ function CrmNegocioDetalhe({ ctx, negocioId }) {
       h(
         CrmModal,
         { titulo: "Excluir negócio", onClose: () => setConfirmaExcluir(false), tamanho: "sm" },
-        h("p", { style: { margin: 0, fontSize: 13.5 } }, "O negócio deixará de aparecer nas telas e nos indicadores. O registro é mantido no banco (exclusão lógica) e a exclusão fica registrada no histórico."),
+        h("p", { style: { margin: 0, fontSize: 14 } }, "O negócio deixará de aparecer nas telas e nos indicadores. O registro é mantido no banco (exclusão lógica) e a exclusão fica registrada no histórico."),
         h(
           "div",
           { className: "crm-form-actions" },

@@ -141,6 +141,7 @@ function CrmFormNegocio({ ctx, editando, prefill, onClose }) {
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
   const empresasFiltradas = useMemo(() => {
     const b = crmNorm(buscaEmp);
+    if (b.length < 2 && crmDigitos(buscaEmp).length < 2) return []; // sem lista fixa: as empresas só aparecem quando a pessoa digita a busca
     const lista = ctx.empresas.filter((e) => !e.excluido);
     const r = b ? lista.filter((e) => crmNorm([e.razaoSocial, e.nomeFantasia, e.cnpj].join(" ")).includes(b) || crmDigitos(e.cnpj).includes(crmDigitos(buscaEmp) || "x")) : lista;
     return r.slice(0, 8);
@@ -244,7 +245,7 @@ function CrmFormNegocio({ ctx, editando, prefill, onClose }) {
             ? h(
                 "div",
                 { className: "crm-sel-box" },
-                h("div", null, h("b", null, crmNomeEmpresa(empresaSel)), h("div", { style: { fontSize: 12, color: "var(--carvao)" } }, [empresaSel.cnpj ? crmFormatarCnpj(empresaSel.cnpj) : null, empresaSel.cidade && empresaSel.uf ? `${empresaSel.cidade}/${empresaSel.uf}` : null].filter(Boolean).join(" · "))),
+                h("div", null, h("b", null, crmNomeEmpresa(empresaSel)), h("div", { style: { fontSize: 13, color: "var(--carvao)" } }, [empresaSel.cnpj ? crmFormatarCnpj(empresaSel.cnpj) : null, empresaSel.cidade && empresaSel.uf ? `${empresaSel.cidade}/${empresaSel.uf}` : null].filter(Boolean).join(" · "))),
                 h("button", { type: "button", className: "crm-btn crm-btn-sm", onClick: () => setEmpresaId("") }, "Trocar"),
               )
             : h(
@@ -259,6 +260,7 @@ function CrmFormNegocio({ ctx, editando, prefill, onClose }) {
                       h("button", { type: "button", key: e.id, onClick: () => { setEmpresaId(e.id); setBuscaEmp(""); } }, h("span", null, crmNomeEmpresa(e)), h("small", null, e.cnpj ? crmFormatarCnpj(e.cnpj) : e.cidade || "")),
                     ),
                   ),
+                crmNorm(buscaEmp).length >= 2 && empresasFiltradas.length === 0 && h("small", { style: { color: "var(--carvao)" }, "data-testid": "crm-sem-empresa" }, "Nenhuma empresa encontrada com esse nome ou CNPJ. Se for nova, cadastre abaixo."),
                 h("div", null, h("button", { type: "button", className: "crm-btn crm-btn-sm", "data-testid": "crm-nova-empresa", onClick: () => setNovaEmpresa({ ...CRM_EMPRESA_VAZIA, razaoSocial: buscaEmp.trim() }) }, h(Plus, { size: 13 }), " Cadastrar nova empresa")),
               ),
         eCampo === "empresa" && h(CrmErro, { msg: erro.msg }),
@@ -268,7 +270,7 @@ function CrmFormNegocio({ ctx, editando, prefill, onClose }) {
         "div",
         { className: "crm-sec" },
         h("h3", null, "Contatos"),
-        contatos.length === 0 && h("div", { style: { fontSize: 12.5, color: "var(--carvao)" } }, "Nenhum contato vinculado (opcional)."),
+        contatos.length === 0 && h("div", { style: { fontSize: 13, color: "var(--carvao)" } }, "Nenhum contato vinculado (opcional)."),
         contatos.map((c) => {
           const ex = c.id ? ctx.contatoPorId[c.id] : null;
           return h(
@@ -289,18 +291,18 @@ function CrmFormNegocio({ ctx, editando, prefill, onClose }) {
                   h(
                     "div",
                     { style: { display: "flex", gap: 8, justifyContent: "space-between", flexWrap: "wrap" } },
-                    h("label", { style: { fontSize: 12.5, display: "flex", gap: 6, alignItems: "center" } }, h("input", { type: "radio", name: "crm-principal", checked: !!c.principal, onChange: () => tornarPrincipal(c.k) }), "Contato principal"),
+                    h("label", { style: { fontSize: 13, display: "flex", gap: 6, alignItems: "center" } }, h("input", { type: "radio", name: "crm-principal", checked: !!c.principal, onChange: () => tornarPrincipal(c.k) }), "Contato principal"),
                     h("button", { type: "button", className: "crm-btn crm-btn-sm crm-btn-bad", onClick: () => remContato(c.k) }, "Remover"),
                   ),
                 )
               : h(
                   React.Fragment,
                   null,
-                  h("div", null, h("b", null, crmNomeContato(ex)), h("div", { style: { fontSize: 12, color: "var(--carvao)" } }, [ex && ex.cargo, ex && ex.email].filter(Boolean).join(" · "))),
+                  h("div", null, h("b", null, crmNomeContato(ex)), h("div", { style: { fontSize: 13, color: "var(--carvao)" } }, [ex && ex.cargo, ex && ex.email].filter(Boolean).join(" · "))),
                   h(
                     "div",
                     { style: { display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" } },
-                    h("label", { style: { fontSize: 12.5, display: "flex", gap: 6, alignItems: "center" } }, h("input", { type: "radio", name: "crm-principal", checked: !!c.principal, onChange: () => tornarPrincipal(c.k) }), "Principal"),
+                    h("label", { style: { fontSize: 13, display: "flex", gap: 6, alignItems: "center" } }, h("input", { type: "radio", name: "crm-principal", checked: !!c.principal, onChange: () => tornarPrincipal(c.k) }), "Principal"),
                     h("button", { type: "button", className: "crm-btn crm-btn-sm crm-btn-bad", onClick: () => remContato(c.k) }, "Remover"),
                   ),
                 ),
@@ -355,9 +357,7 @@ function CrmFormNegocio({ ctx, editando, prefill, onClose }) {
             "div",
             { className: "crm-field" },
             h("span", null, "Responsável"),
-            admin
-              ? h("select", { className: "crm-select", value: f.responsavelEmail, onChange: set("responsavelEmail") }, ctx.responsaveis.map((u) => h("option", { key: u.email, value: u.email }, u.nome)))
-              : h("input", { className: "crm-input", value: currentUser.nome, disabled: true }),
+            h("select", { className: "crm-select", value: f.responsavelEmail, onChange: set("responsavelEmail"), "data-testid": "crm-responsavel" }, ctx.destinosResponsavel.map((u) => h("option", { key: u.email, value: u.email }, u.nome))),
           ),
         ),
         h(
@@ -391,7 +391,7 @@ function CrmFormNegocio({ ctx, editando, prefill, onClose }) {
             ),
           ),
         h(CrmCampo, { rotulo: "Observações" }, h("textarea", { className: "crm-textarea", value: f.observacoes, onChange: set("observacoes"), maxLength: 2000 })),
-        novoNegocio && h("div", { style: { fontSize: 12, color: "var(--carvao)" } }, `Data de criação e usuário (${currentUser.nome}) são registrados automaticamente.`),
+        novoNegocio && h("div", { style: { fontSize: 13, color: "var(--carvao)" } }, `Data de criação e usuário (${currentUser.nome}) são registrados automaticamente.`),
       ),
       eCampo && !["empresa", "contato"].includes(eCampo) && h(CrmErro, { msg: erro.msg }),
       h(

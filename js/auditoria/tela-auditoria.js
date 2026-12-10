@@ -337,7 +337,7 @@ function AuditLogView({ companies }) {
             ),
             /*#__PURE__*/ React.createElement(
               "span",
-              { className: "mono", style: { fontSize: 11 } },
+              { className: "mono", style: { fontSize: 12 } },
               formatAuditWhen(e.at),
             ),
           ),

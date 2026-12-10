@@ -82,7 +82,7 @@ function CrmColunas({ dados, series }) {
       "svg",
       { viewBox: `0 0 ${W} ${H}`, width: "100%", style: { minWidth: Math.min(W, 560), maxHeight: 220 }, role: "img", "aria-label": "Gráfico de colunas por mês" },
       [0, 0.5, 1].map((p) => h("line", { key: p, x1: 26, x2: W - 4, y1: base - p * (base - 14), y2: base - p * (base - 14), stroke: "currentColor", strokeOpacity: 0.12 })),
-      h("text", { x: 2, y: base - (base - 14) + 4, fontSize: 10, fill: "currentColor", opacity: 0.6 }, String(max)),
+      h("text", { x: 2, y: base - (base - 14) + 4, fontSize: 12, fill: "currentColor", opacity: 0.6 }, String(max)),
       dados.map((d, gi) => {
         const gx = 28 + gi * grupoW + (grupoW - barW * series.length) / 2;
         return h(
@@ -95,10 +95,10 @@ function CrmColunas({ dados, series }) {
               "g",
               { key: s.chave },
               h("rect", { x: gx + si * barW, y: base - bh, width: barW - 2, height: Math.max(bh, v ? 1 : 0), rx: 2, fill: s.cor }, h("title", null, `${s.rotulo}: ${v}`)),
-              v ? h("text", { x: gx + si * barW + (barW - 2) / 2, y: base - bh - 3, fontSize: 9.5, textAnchor: "middle", fill: "currentColor", opacity: 0.8 }, String(v)) : null,
+              v ? h("text", { x: gx + si * barW + (barW - 2) / 2, y: base - bh - 3, fontSize: 12, textAnchor: "middle", fill: "currentColor", opacity: 0.8 }, String(v)) : null,
             );
           }),
-          h("text", { x: 28 + gi * grupoW + grupoW / 2, y: H - 10, fontSize: 10.5, textAnchor: "middle", fill: "currentColor", opacity: 0.7 }, d.rotulo),
+          h("text", { x: 28 + gi * grupoW + grupoW / 2, y: H - 10, fontSize: 12, textAnchor: "middle", fill: "currentColor", opacity: 0.7 }, d.rotulo),
         );
       }),
     ),
@@ -126,7 +126,7 @@ function CrmRosca({ partes, centro }) {
         return el;
       }),
       h("text", { x: 70, y: 70, textAnchor: "middle", fontSize: 20, fontWeight: 800, fill: "currentColor" }, centro),
-      h("text", { x: 70, y: 86, textAnchor: "middle", fontSize: 9.5, fill: "currentColor", opacity: 0.65 }, "conversão"),
+      h("text", { x: 70, y: 86, textAnchor: "middle", fontSize: 12, fill: "currentColor", opacity: 0.65 }, "conversão"),
     ),
     h("div", { className: "crm-legenda", style: { flexDirection: "column", gap: 6, marginTop: 0 } }, partes.map((p) => h("span", { key: p.chave }, h("i", { style: { background: p.cor } }), `${p.rotulo}: ${p.valor}`))),
   );

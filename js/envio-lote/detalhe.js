@@ -694,7 +694,7 @@ function EnvioLoteDetailView({ item, companies, onBack, onNotify, onView, onUpda
                       whiteSpace: "pre-wrap",
                       wordBreak: "break-word",
                       fontFamily: "inherit",
-                      fontSize: 13,
+                      fontSize: 14,
                       lineHeight: 1.5,
                       margin: 0,
                       background: "rgba(15,30,45,0.03)",
@@ -783,7 +783,7 @@ function EnvioLoteDetailView({ item, companies, onBack, onNotify, onView, onUpda
                   ),
                   React.createElement(
                     "div",
-                    { style: { fontSize: 12, color: "var(--vermelho-alerta, #c0392b)" } },
+                    { style: { fontSize: 13, color: "var(--vermelho-alerta, #c0392b)" } },
                     formatValidadeResumo(v.doc),
                   ),
                 ),

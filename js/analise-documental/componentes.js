@@ -470,7 +470,7 @@ function ClientAnalysisPointsSection({ pontos }) {
               pt.referencia,
             ),
         ),
-        /*#__PURE__*/ React.createElement("p", { style: { margin: 0, fontSize: 12.5 } }, pt.descricao || ""),
+        /*#__PURE__*/ React.createElement("p", { style: { margin: 0, fontSize: 13 } }, pt.descricao || ""),
       ),
     ),
   );
@@ -493,7 +493,7 @@ function ClientAnalysisChecklistSecoesSection({ secoes }) {
         { key: si, className: "client-analysis-section" },
         /*#__PURE__*/ React.createElement("h3", null, secao.titulo || "Seção sem título"),
         secao.contexto &&
-          /*#__PURE__*/ React.createElement("p", { style: { margin: "0 0 8px", color: "var(--carvao)", fontSize: 12.5 } }, secao.contexto),
+          /*#__PURE__*/ React.createElement("p", { style: { margin: "0 0 8px", color: "var(--carvao)", fontSize: 13 } }, secao.contexto),
         (!secao.itens || secao.itens.length === 0)
           ? /*#__PURE__*/ React.createElement("p", null, "Nenhum item identificado nesta seção.")
           : secao.itens.map((it, ii) =>
@@ -521,7 +521,7 @@ function ClientAnalysisChecklistSecoesSection({ secoes }) {
                       it.referencia,
                     ),
                 ),
-                /*#__PURE__*/ React.createElement("p", { style: { margin: 0, fontSize: 12.5 } }, it.descricao || ""),
+                /*#__PURE__*/ React.createElement("p", { style: { margin: 0, fontSize: 13 } }, it.descricao || ""),
               ),
             ),
       ),

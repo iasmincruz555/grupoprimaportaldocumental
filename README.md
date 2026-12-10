@@ -1,4 +1,4 @@
-# Portal Documental | Grupoprima
+# Portal Gestão | Grupoprima
 
 Portal estático (React 18 via CDN, sem etapa de build) publicado no GitHub Pages. O código está separado em
 **design** (`css/`) e **funcionalidades** (`js/`), sempre carregados pelo `index.html`.
@@ -11,6 +11,7 @@ css/                DESIGN — somente aparência, nenhuma regra de negócio
   base.css            reset mínimo e fundo da página
   login.css           login, acesso pendente, primeiro acesso, alterar senha
   portal/             portal principal, em partes por assunto (01 … 11)
+  tipografia.css      legibilidade do texto (fonte Inter, linha, números); carrega por último
   modulos/            estilos próprios de Acompanhamento Documental, Análise Documental, Envio em Lote e CRM
 js/                 FUNCIONALIDADE — dados, regras, serviços, ações e telas
   js/core/                núcleo (hooks do React, ícones, derivações) — 4 arquivo(s)
@@ -37,6 +38,11 @@ js/                 FUNCIONALIDADE — dados, regras, serviços, ações e telas
   js/app/                 componente raiz do portal (menu, estado, roteamento) — 1 arquivo(s)
   js/main.js              ponto de entrada: monta o React depois que a fonte carrega
 ```
+
+## Tipografia
+
+Texto em **Inter** (`--fonte-texto`, definida em `css/base.css`); títulos e números grandes em **Archivo** (identidade Grupoprima).
+Nenhum texto abaixo de 12px; corpo em 14px. Para mudar a fonte do portal inteiro, altere só `--fonte-texto`.
 
 ## Como funciona o carregamento
 

@@ -12,6 +12,16 @@ async function listUsersDb() {
     return [];
   }
 }
+/** listarResponsaveisCrm: quem pode ser responsável por um negócio do CRM (Administrador e Comercial ativos).
+ *  Vale para os dois perfis — o consultor também precisa dela para transferir um negócio. */
+async function listarResponsaveisCrm() {
+  try {
+    const { json } = await chamarAuth("/api/crm/responsaveis", { method: "GET" });
+    return json.ok ? json.usuarios || [] : [];
+  } catch (e) {
+    return [];
+  }
+}
 /** fetchMeuRegistro: dados da própria pessoa (Meu Perfil) — vale para qualquer perfil. */
 async function fetchMeuRegistro() {
   try {

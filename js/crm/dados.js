@@ -297,13 +297,16 @@ function useCrmDados(currentUser, onNotify) {
           return novo;
         });
         const proibido = e && /\(403\)/.test(String(e.message || ""));
+        const duplicada = e && /\(409\)/.test(String(e.message || ""));
         onNotify?.(
-          proibido
-            ? "Você não tem permissão para alterar este registro."
-            : "Não foi possível salvar agora. Confira a conexão e tente novamente — nada foi alterado.",
+          duplicada
+            ? "Já existe uma empresa cadastrada com este CNPJ ou nome. Use a empresa existente — nada foi alterado."
+            : proibido
+              ? "Você não tem permissão para alterar este registro."
+              : "Não foi possível salvar agora. Confira a conexão e tente novamente — nada foi alterado.",
           "error",
         );
-        return { ok: false, proibido };
+        return { ok: false, proibido, duplicada };
       }
     },
     [onNotify],
