@@ -43,6 +43,17 @@ function VgDetalhe({ id, me, onVoltar, onEditar, onNotify, onView, onMudou }) {
     acoes.includes("registrar_acerto") && ["registrar_acerto", "Registrar acerto financeiro", "vg-btn-ok", () => abrir("registrar_acerto")],
     acoes.includes("cancelar") && ["cancelar", "Cancelar viagem", "vg-btn-perigo", () => abrir("cancelar")],
   ].filter(Boolean);
+  // Explica por que o botão de aprovação não aparece (a regra vem do servidor; aqui só se informa).
+  const avisoSemAprovacao = (() => {
+    const emAnalise = v.status === "aguardando_aprovacao" || v.status === "prestacao_em_analise";
+    if (!emAnalise || acoes.includes("aprovar") || acoes.includes("aprovar_prestacao")) return "";
+    const etapa = v.status === "aguardando_aprovacao" ? "a aprovação da solicitação" : "a análise da prestação de contas";
+    if (me.perfil === "administrador" && v.ehDono) return `Você é o solicitante desta viagem. Por regra de segregação, outro administrador precisa fazer ${etapa}.`;
+    if (me.perfil === "consultor" && v.ehDono) return `Aguardando ${etapa} pelo gestor${v.gestorNome ? " (" + v.gestorNome + ")" : ""}.`;
+    if (me.perfil === "financeiro") return "";
+    if (me.perfil !== "administrador") return `Somente usuários com perfil Administrador no módulo podem fazer ${etapa}.`;
+    return "";
+  })();
   const docDisponivel = ["prestacao_em_analise", "finalizada"].includes(v.status);
   const tot = v.totais || {};
   const abaBtn = (k, t) => vgEl("button", { type: "button", className: "vg-tab" + (aba === k ? " ativo" : ""), onClick: () => setAba(k), "data-testid": "vg-aba-" + k }, t);
@@ -60,6 +71,7 @@ function VgDetalhe({ id, me, onVoltar, onEditar, onNotify, onView, onMudou }) {
       vgEl("div", { className: "vg-detalhe-status" }, vgEl(VgStatusBadge, { status: v.status, label: v.statusLabel })),
     ),
     motivoAtual && ["devolvida", "ajuste_solicitado", "reprovada"].includes(v.status) && vgEl("div", { className: "vg-aviso-devolucao", "data-testid": "vg-motivo" }, vgEl(AlertTriangle, { size: 15 }), vgEl("div", null, vgEl("strong", null, v.status === "reprovada" ? "Motivo da reprovação: " : "Ajuste solicitado: "), motivoAtual)),
+    avisoSemAprovacao && vgEl("div", { className: "vg-aviso-info", "data-testid": "vg-aviso-aprovacao" }, vgEl(AlertTriangle, { size: 15 }), vgEl("div", null, avisoSemAprovacao)),
     (botoes.length > 0 || docDisponivel) && vgEl(
       "div",
       { className: "vg-acoes-barra", "data-testid": "vg-acoes" },

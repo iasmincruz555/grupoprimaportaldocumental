@@ -171,3 +171,4 @@
   .vg-userchip-txt { display: none; }
   .vg-detalhe-topo { flex-direction: column; }
 }
+.vg-aviso-info { display: flex; gap: 10px; align-items: flex-start; background: rgba(0,102,204,0.08); border: 1px solid rgba(0,102,204,0.35); border-radius: 8px; padding: 10px 12px; font-size: 14px; margin: 8px 0 12px; }
