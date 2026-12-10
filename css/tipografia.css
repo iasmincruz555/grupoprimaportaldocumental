@@ -1,0 +1,15 @@
+/* css/tipografia.css — Legibilidade do texto em todo o portal (carregar por último).
+   Fonte do texto: Inter (--fonte-texto, em base.css). Títulos e números grandes seguem em Archivo (--fonte-titulo).
+   Tamanhos mínimos: nenhum texto abaixo de 12px; corpo em 14px (os valores foram ajustados em cada arquivo de css/). */
+.portal-root, .login-screen {
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
+}
+/* Números alinhados em colunas (tabelas, indicadores, valores) */
+.portal-root table, .portal-root td, .portal-root th { font-variant-numeric: tabular-nums; }
+/* Campos e botões herdam a mesma fonte do restante do texto */
+.portal-root button, .portal-root input, .portal-root select, .portal-root textarea,
+.login-screen button, .login-screen input { font-family: inherit; }

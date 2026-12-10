@@ -34,7 +34,7 @@
   --pill-semvenc-bg: rgba(46,125,166,0.12);
   --pill-semvenc-fg: #2E7DA6;
   color-scheme: light;
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: var(--fonte-texto);
   color: var(--texto);
   background: var(--branco-frio);
   display: flex;
