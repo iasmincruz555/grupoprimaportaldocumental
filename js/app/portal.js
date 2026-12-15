@@ -671,7 +671,8 @@ function GrupoprimaPortal() {
           " ",
           /*#__PURE__*/ React.createElement("span", null, "Informações Logísticas"),
         ),
-      can(currentUser, "crmComercial") &&
+      CRM_ABA_VISIVEL &&
+        can(currentUser, "crmComercial") &&
         /*#__PURE__*/ React.createElement(
           "button",
           {
@@ -996,6 +997,7 @@ function GrupoprimaPortal() {
             onNotify: notify,
           }),
         view === "crm" &&
+          CRM_ABA_VISIVEL &&
           can(currentUser, "crmComercial") &&
           /*#__PURE__*/ React.createElement(CrmView, {
             currentUser: currentUser,

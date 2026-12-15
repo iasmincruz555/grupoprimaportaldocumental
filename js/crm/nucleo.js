@@ -1,4 +1,10 @@
 /* js/crm/nucleo.js — CRM Comercial: constantes, configuração padrão, utilitários, validações e histórico. */
+/* ---- INTERRUPTOR VISUAL DO CRM (2026-12-15) ----------------------------------
+   false = a aba "CRM Comercial" NÃO aparece no menu e a tela não abre.
+   true  = tudo volta exatamente como estava. Todo o código do CRM (js/crm,
+   css/modulos/crm.css, rotas do servidor e permissões) segue no projeto, sem
+   nenhuma alteração; só a exibição foi desligada. Para reativar: trocar para true. */
+const CRM_ABA_VISIVEL = false;
 /* =========================================================================
    CRM COMERCIAL (2026-12) — módulo novo do portal: funis, negócios, empresas,
    contatos, atividades, histórico, indicadores e relatórios.
