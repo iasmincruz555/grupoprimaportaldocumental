@@ -152,9 +152,18 @@ function GrupoprimaPortal() {
       return null;
     }
   });
+  // Link direto "?reembolso=ID" (e-mails do fluxo de Reembolsos de Despesas Pontuais).
+  const [rbDeepLink, setRbDeepLink] = useState(() => {
+    try {
+      const v = new URLSearchParams(window.location.search).get("reembolso");
+      return v && /^[A-Za-z0-9_-]{1,40}$/.test(v) ? v : null;
+    } catch (e) {
+      return null;
+    }
+  });
   useEffect(() => {
-    if (authenticated && vgDeepLink) setView("viagens");
-  }, [authenticated, vgDeepLink]);
+    if (authenticated && (vgDeepLink || rbDeepLink)) setView("viagens");
+  }, [authenticated, vgDeepLink, rbDeepLink]);
   // Viagens e Despesas: entrada + 1ª carga em segundo plano logo após o login (ver vgPrecarregar),
   // para a aba abrir já pronta. Falhas aqui são silenciosas — a aba tenta de novo ao abrir.
   useEffect(() => {
@@ -1016,6 +1025,15 @@ function GrupoprimaPortal() {
             onNotify: notify,
             onView: setViewer,
             deepLinkId: vgDeepLink,
+            reembolsoLinkId: rbDeepLink,
+            onReembolsoLinkConsumed: () => {
+              setRbDeepLink(null);
+              try {
+                const u = new URL(window.location.href);
+                u.searchParams.delete("reembolso");
+                window.history.replaceState({}, "", u.pathname + (u.search || "") + u.hash);
+              } catch (e) {}
+            },
             onDeepLinkConsumed: () => {
               setVgDeepLink(null);
               try {

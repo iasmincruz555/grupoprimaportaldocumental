@@ -1,0 +1,8 @@
+/* Viagens e Despesas › Reembolsos de Despesas Pontuais — só elementos novos; o restante reaproveita as classes vg-*. */
+.vg-rb-despesa { border: 1px solid var(--cinza-frio); border-radius: 10px; padding: 12px 14px; margin: 0 0 12px; background: var(--card-bg); }
+.vg-rb-despesa-topo { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+.vg-rb-despesa-topo .vg-h4 { margin: 0; }
+.vg-rb-anexos { margin-top: 8px; }
+.vg-rb-add-email { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+.vg-rb-add-email input { flex: 1; border: 1px solid var(--cinza-frio); background: var(--card-bg); color: var(--texto); border-radius: 8px; padding: 8px 10px; font-size: 14px; font-family: inherit; min-width: 0; }
+.vg-wizard .homolog-field input[type="email"] { width: 100%; box-sizing: border-box; border: 1px solid var(--cinza-frio); background: var(--card-bg); color: var(--texto); border-radius: 8px; padding: 8px 10px; font-size: 14px; font-family: inherit; }

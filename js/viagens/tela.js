@@ -1,6 +1,6 @@
 /* js/viagens/tela.js — Tela Viagens e Despesas. */
 /* ---------- Módulo (raiz) ---------- */
-function ViagensView({ currentUser, onNotify, onView, deepLinkId, onDeepLinkConsumed }) {
+function ViagensView({ currentUser, onNotify, onView, deepLinkId, onDeepLinkConsumed, reembolsoLinkId, onReembolsoLinkConsumed }) {
   const donoInicial = vgNormEmail(currentUser && currentUser.email);
   const meEmCache = VG_FIREBASE_CONFIGURADO && vgCache.dono === donoInicial && vgDonoPortal === donoInicial && vgTemSessao() ? vgCache.me : null;
   const [fase, setFase] = useState(VG_FIREBASE_CONFIGURADO ? (meEmCache ? "pronto" : "carregando") : "sem_config");
@@ -59,6 +59,10 @@ function ViagensView({ currentUser, onNotify, onView, deepLinkId, onDeepLinkCons
       onDeepLinkConsumed?.();
     }
   }, [fase, deepLinkId]);
+  // Link direto "?reembolso=ID" (e-mail do fluxo de reembolsos): abre a subárea já na solicitação.
+  useEffect(() => {
+    if (fase === "pronto" && reembolsoLinkId) setTela({ nome: "reembolsos" });
+  }, [fase, reembolsoLinkId]);
   function tentarDeNovo() {
     vgSair();
     setMe(null);
@@ -72,9 +76,9 @@ function ViagensView({ currentUser, onNotify, onView, deepLinkId, onDeepLinkCons
   const mudou = () => setRefresh((r) => r + 1);
   const admin = me && me.perfil === "administrador";
   const abas = !me ? [] : admin
-    ? [["lista", "Visão geral"], ["aprovacoes", "Aprovações"], ["minhas", "Minhas viagens"], ["usuarios", "Usuários"]]
-    : [["lista", me.perfil === "financeiro" ? "Viagens" : "Minhas viagens"]];
-  const naLista = ["lista", "aprovacoes", "minhas", "usuarios", "notificacoes"].includes(tela.nome);
+    ? [["lista", "Visão geral"], ["aprovacoes", "Aprovações"], ["minhas", "Minhas viagens"], ["reembolsos", "Reembolsos pontuais"], ["usuarios", "Usuários"]]
+    : [["lista", me.perfil === "financeiro" ? "Viagens" : "Minhas viagens"], ["reembolsos", "Reembolsos pontuais"]];
+  const naLista = ["lista", "aprovacoes", "minhas", "usuarios", "notificacoes", "reembolsos"].includes(tela.nome);
   let corpo = null;
   if (fase === "sem_config") corpo = vgEl(VgNaoConfigurado);
   else if (fase === "carregando") corpo = vgEl("div", { className: "empty-state" }, "Carregando...");
@@ -83,6 +87,7 @@ function ViagensView({ currentUser, onNotify, onView, deepLinkId, onDeepLinkCons
   else if (fase === "pronto" && me) {
     if (tela.nome === "detalhe") corpo = vgEl(VgDetalhe, { key: tela.id, id: tela.id, me, onVoltar: () => setTela({ nome: "lista" }), onEditar: (id) => setTela({ nome: "editar", id }), onNotify, onView, onMudou: mudou });
     else if (tela.nome === "nova" || tela.nome === "editar") corpo = vgEl(VgWizard, { me, viagemId: tela.nome === "editar" ? tela.id : null, onNotify, onView, onCancelar: () => setTela(tela.id ? { nome: "detalhe", id: tela.id } : { nome: "lista" }), onConcluido: (vid) => { mudou(); setTela(vid ? { nome: "detalhe", id: vid } : { nome: "lista" }); } });
+    else if (tela.nome === "reembolsos") corpo = vgEl(VgReembolsos, { me, onNotify, onView, abrirId: reembolsoLinkId, onAbrirConsumido: onReembolsoLinkConsumed });
     else if (tela.nome === "usuarios") corpo = vgEl(VgUsuarios, { me, onNotify, onMudou: setUsuarios });
     else if (tela.nome === "notificacoes") corpo = vgEl(VgNotificacoes, { onAbrir: (id) => setTela({ nome: "detalhe", id }), onLidas: () => vgApi("GET", "/me").then((m) => setMe((a) => ({ ...a, notificacoesNaoLidas: m.notificacoesNaoLidas }))).catch(() => {}), onNotify });
     else corpo = vgEl(VgLista, { key: tela.nome, me, escopo: tela.nome === "lista" ? "todas" : tela.nome, onAbrir: (id) => setTela({ nome: "detalhe", id }), onNova: () => setTela({ nome: "nova" }), onNotify, refreshKey: refresh, usuarios });
