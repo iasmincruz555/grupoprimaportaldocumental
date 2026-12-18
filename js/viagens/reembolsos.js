@@ -17,7 +17,7 @@ const VG_RB_FORMAS = [["cartao", "Cartão"], ["pix", "Pix"], ["dinheiro", "Dinhe
 const VG_RB_ROTULO_ACAO = {
   criar: "Solicitação criada", salvar: "Rascunho salvo", anexar: "Comprovante anexado", remover_anexo: "Comprovante removido",
   enviar: "Enviada ao gestor para aprovação", aprovar: "Aprovada pelo gestor", reprovar: "Reprovada pelo gestor",
-  encaminhar_financeiro: "Encaminhada ao Financeiro", marcar_em_processamento: "Em processamento (Financeiro)", registrar_pagamento: "Pagamento confirmado",
+  enviar_financeiro: "Envio ao Financeiro solicitado pelo gestor", encaminhar_financeiro: "Encaminhada ao Financeiro", marcar_em_processamento: "Em processamento (Financeiro)", registrar_pagamento: "Pagamento confirmado",
   email_enviado: "E-mail enviado", email_falha: "Falha no envio de e-mail",
 };
 const VG_RB_ROTULO_EMAIL = { enviado: "Enviado", falha: "Falha", enviando: "Enviando" };
@@ -236,6 +236,65 @@ function VgRbPagamentoModal({ total, onConfirmar, onClose }) {
       vgEl(FinAcoesForm, { onCancel: onClose, ocupado, rotuloOk: "Confirmar pagamento", rotuloOcupado: "Registrando..." })));
 }
 
+/* ---------- Envio ao Financeiro (gestor, após aprovar): prévia + e-mails em cópia ---------- */
+const VG_RB_ER_EMAIL = /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/;
+function VgRbFinanceiroModal({ reembolsoId, onConfirmar, onClose }) {
+  const [previa, setPrevia] = useState(null);
+  const [erro, setErro] = useState(null);
+  const [cc, setCc] = useState([]);
+  const [novo, setNovo] = useState("");
+  const [ocupado, setOcupado] = useState(false);
+  useEffect(() => {
+    vgApi("GET", `/reembolsos/${encodeURIComponent(reembolsoId)}/financeiro/previa`).then(setPrevia).catch((e) => setErro(e.message || "Não foi possível montar a prévia."));
+  }, [reembolsoId]);
+  const jaTem = (e) => cc.includes(e) || (previa && (previa.ccPadrao || []).includes(e)) || (previa && previa.para && previa.para.email === e);
+  function adicionar() {
+    const partes = novo.split(/[\s,;]+/).map((x) => x.trim().toLowerCase()).filter(Boolean);
+    if (!partes.length) return true;
+    const invalido = partes.find((x) => !VG_RB_ER_EMAIL.test(x));
+    if (invalido) { setErro("E-mail inválido: " + invalido); return false; }
+    const novos = partes.filter((x, i) => !jaTem(x) && partes.indexOf(x) === i);
+    setCc((l) => [...l, ...novos]); setNovo(""); setErro(null);
+    return novos;
+  }
+  async function enviar() {
+    if (ocupado || !previa) return;
+    let lista = cc;
+    if (novo.trim()) { // e-mail digitado e ainda não adicionado: entra junto
+      const partes = novo.split(/[\s,;]+/).map((x) => x.trim().toLowerCase()).filter(Boolean);
+      const invalido = partes.find((x) => !VG_RB_ER_EMAIL.test(x));
+      if (invalido) return setErro("E-mail inválido: " + invalido);
+      lista = [...cc, ...partes.filter((x, i) => !jaTem(x) && partes.indexOf(x) === i)];
+    }
+    setErro(null); setOcupado(true);
+    try { await onConfirmar({ confirmar: true, cc: lista }); }
+    catch (e) { setErro(e.message || "Não foi possível enviar."); setOcupado(false); }
+  }
+  const para = previa && previa.para;
+  return vgEl(FinModal, { titulo: "Enviar e-mail ao Financeiro", subtitulo: "Confira a prévia antes de enviar. Um único e-mail será enviado.", onClose },
+    vgEl("div", { "data-testid": "vg-rb-fin-modal" },
+      vgEl(FinErro, { erro }),
+      !previa && !erro && vgEl("p", { className: "vg-muted" }, "Montando prévia..."),
+      previa && vgEl(React.Fragment, null,
+        vgEl("dl", { className: "vg-dl" },
+          vgEl("dt", null, "Para"), vgEl("dd", { "data-testid": "vg-rb-fin-para" }, para.nome ? `${para.nome} <${para.email}>` : para.email),
+          vgEl("dt", null, "Em cópia"), vgEl("dd", { "data-testid": "vg-rb-fin-cc-lista" }, ((previa.ccPadrao || []).concat(cc)).join(", ") || "—"),
+          vgEl("dt", null, "Assunto"), vgEl("dd", null, previa.assunto),
+          vgEl("dt", null, "Anexos"), vgEl("dd", { "data-testid": "vg-rb-fin-anexos" }, previa.anexos.join(", "), (previa.anexosPorLink || []).length > 0 && vgEl("div", { className: "vg-sub" }, "Acima do limite de e-mail (indicados por link no portal): " + previa.anexosPorLink.join(", ")))),
+        vgEl("iframe", { title: "Prévia do e-mail ao Financeiro", sandbox: "", srcDoc: previa.html, "data-testid": "vg-rb-fin-previa", style: { width: "100%", height: 300, border: "1px solid #d0d5dd", borderRadius: 8, background: "#fff", margin: "8px 0 12px" } }),
+        vgEl("p", { className: "vg-muted" }, "O e-mail leva a prova da sua aprovação: seus dados, data e hora, o código de verificação e o comprovante em PDF anexo."),
+        vgEl(FinCampo, { rotulo: "Há mais algum e-mail a ser adicionado em cópia?", dica: " (opcional)" },
+          vgEl("div", { className: "vg-anexos" }, cc.map((e) => vgEl("div", { key: e, className: "vg-anexo" }, vgEl("span", { className: "vg-anexo-nome" }, e),
+            vgEl("button", { type: "button", className: "vg-anexo-x", "aria-label": "Remover " + e, onClick: () => setCc(cc.filter((x) => x !== e)) }, vgEl(X, { size: 12 }))))),
+          vgEl("div", { className: "vg-rb-add-email" },
+            vgEl("input", { type: "text", value: novo, onChange: (e) => setNovo(e.target.value), onKeyDown: (e) => { if (e.key === "Enter") { e.preventDefault(); adicionar(); } }, placeholder: "outro@empresa.com.br (separe vários por vírgula)", "data-testid": "vg-rb-fin-cc-novo" }),
+            vgEl("button", { type: "button", className: "mini-download-btn", onClick: adicionar, "data-testid": "vg-rb-fin-cc-add" }, vgEl(Plus, { size: 13 }), " Adicionar"))),
+        vgEl("p", { className: "vg-muted" }, "Os e-mails adicionados vão em cópia (CC) no mesmo e-mail enviado ao Financeiro."),
+        vgEl("div", { className: "vg-wizard-acoes" },
+          vgEl("button", { type: "button", className: "vg-btn vg-btn-neutro", onClick: onClose, disabled: ocupado }, "Cancelar"),
+          vgEl("button", { type: "button", className: "vg-btn vg-btn-ok", onClick: enviar, disabled: ocupado, "data-testid": "vg-rb-fin-enviar" }, ocupado ? "Enviando..." : "Enviar e-mail ao Financeiro")))));
+}
+
 /* ---------- Detalhe ---------- */
 function VgRbDetalhe({ id, me, onVoltar, onEditar, onNotify, onView, onMudou }) {
   const [dados, setDados] = useState(null);
@@ -268,16 +327,19 @@ function VgRbDetalhe({ id, me, onVoltar, onEditar, onNotify, onView, onMudou }) 
   }
   const abrirModal = (k) => {
     if (k === "aprovar") setModal({ nome: "vg", titulo: "Aprovar reembolso", subtitulo: `${r.numero} · ${r.solicitanteNome} · ${vgBRL(r.total)}`, rotuloOk: "Confirmar aprovação", motivo: true, motivoObrigatorio: false, motivoRotulo: "Observações do gestor",
-      aviso: "Esta decisão é única e definitiva: depois de confirmada não poderá ser alterada. Ao confirmar, o Financeiro receberá a solicitação por e-mail e o solicitante será avisado.", onConfirmar: (x) => executar("aprovar", { confirmar: true, observacao: x.observacao }, "Reembolso aprovado."), onClose: () => setModal(null) });
+      aviso: "Esta decisão é única e definitiva: depois de confirmada não poderá ser alterada. Depois dela, você poderá enviar o e-mail ao Financeiro por aqui; o solicitante será avisado da aprovação.", onConfirmar: (x) => executar("aprovar", { confirmar: true, observacao: x.observacao }, "Reembolso aprovado."), onClose: () => setModal(null) });
     else if (k === "reprovar") setModal({ nome: "vg", titulo: "Reprovar reembolso", subtitulo: `${r.numero} · ${r.solicitanteNome} · ${vgBRL(r.total)}`, rotuloOk: "Confirmar reprovação", motivo: true, motivoObrigatorio: true, motivoRotulo: "Motivo da reprovação",
       aviso: "Esta decisão é definitiva e não poderá ser alterada. O motivo ficará visível ao solicitante, que será avisado por e-mail. A solicitação não será encaminhada ao Financeiro.", onConfirmar: (x) => executar("reprovar", { confirmar: true, motivo: x.motivo }, "Reembolso reprovado."), onClose: () => setModal(null) });
+    else if (k === "financeiro") setModal({ nome: "fin" });
     else if (k === "pagar") setModal({ nome: "pg" });
     else if (k === "processar") setModal({ nome: "vg", titulo: "Marcar em processamento", subtitulo: r.numero, rotuloOk: "Confirmar", motivo: true, motivoObrigatorio: false, motivoRotulo: "Observações", onConfirmar: (x) => executar("marcar_em_processamento", { observacao: x.observacao }, "Status atualizado."), onClose: () => setModal(null) });
   };
+  const pendentes_fin = (dados.emailsPendentes || []).includes("financeiro");
   const botoes = [];
   if (acoes.includes("enviar") && r.ehDono) botoes.push(["editar", "Editar / enviar", "vg-btn-ok", () => onEditar(r.id)]);
   if (acoes.includes("aprovar")) botoes.push(["aprovar", "Aprovar reembolso", "vg-btn-ok", () => abrirModal("aprovar")]);
   if (acoes.includes("reprovar")) botoes.push(["reprovar", "Reprovar reembolso", "vg-btn-perigo", () => abrirModal("reprovar")]);
+  if (acoes.includes("enviar_financeiro")) botoes.push(["financeiro", pendentes_fin ? "Reenviar e-mail ao Financeiro" : "Enviar e-mail ao Financeiro", "vg-btn-ok", () => abrirModal("financeiro")]);
   if (acoes.includes("marcar_em_processamento")) botoes.push(["processar", "Marcar em processamento", "vg-btn-neutro", () => abrirModal("processar")]);
   if (acoes.includes("registrar_pagamento")) botoes.push(["pagar", "Registrar pagamento", "vg-btn-ok", () => abrirModal("pagar")]);
   const dec = r.decisao;
@@ -316,6 +378,7 @@ function VgRbDetalhe({ id, me, onVoltar, onEditar, onNotify, onView, onMudou }) 
         vgEl("td", null, VG_RB_ROTULO_EMAIL[e.status] || e.status, e.ultimoErro && e.status === "falha" && vgEl("div", { className: "vg-sub" }, e.ultimoErro), e.enviadoEm && vgEl("div", { className: "vg-sub" }, vgDataHoraBR(e.enviadoEm))), vgEl("td", { className: "mono" }, e.tentativas)))),
       (dados.emails || []).length === 0 && vgEl("tbody", null, vgEl("tr", null, vgEl("td", { colSpan: 5 }, "Nenhum e-mail disparado ainda."))))),
     modal && modal.nome === "vg" && vgEl(VgAcaoModal, modal),
+    modal && modal.nome === "fin" && vgEl(VgRbFinanceiroModal, { reembolsoId: r.id, onClose: () => setModal(null), onConfirmar: (x) => executar("enviar_financeiro", x, "E-mail enviado ao Financeiro.") }),
     modal && modal.nome === "pg" && vgEl(VgRbPagamentoModal, { total: r.total, onClose: () => setModal(null), onConfirmar: (x) => executar("registrar_pagamento", x, "Pagamento registrado.") }),
   );
 }
@@ -362,12 +425,12 @@ function VgRbConfig({ onVoltar, onNotify }) {
     vgEl(FinCampo, { rotulo: "Gestor responsável pela aprovação", dica: " (e-mail corporativo)" },
       vgEl("input", { type: "email", value: gestor, onChange: (e) => setGestor(e.target.value), placeholder: "gestor@grupoprimalog.com.br", "data-testid": "vg-rb-gestor" })),
     vgEl("p", { className: "vg-muted" }, "O gestor precisa estar cadastrado em Usuários com o perfil Administrador. Somente ele aprova ou reprova — uma única vez — e nunca a própria solicitação."),
-    vgEl(FinCampo, { rotulo: "Financeiro — destinatários das solicitações aprovadas" },
+    vgEl(FinCampo, { rotulo: "Financeiro — destinatários (opcional)", dica: " — sem lista, o envio vai para Cláudio R L <financeiro.recife@rodoprimatransportes.com.br>" },
       vgEl("div", { className: "vg-anexos" }, fin.map((e) => vgEl("div", { key: e, className: "vg-anexo" }, vgEl("span", { className: "vg-anexo-nome" }, e), vgEl("button", { type: "button", className: "vg-anexo-x", "aria-label": "Remover " + e, onClick: () => setFin(fin.filter((x) => x !== e)) }, vgEl(X, { size: 12 }))))),
       vgEl("div", { className: "vg-rb-add-email" },
         vgEl("input", { type: "email", value: novo, onChange: (e) => setNovo(e.target.value), onKeyDown: (e) => { if (e.key === "Enter") { e.preventDefault(); adicionar(); } }, placeholder: "financeiro@grupoprimalog.com.br", "data-testid": "vg-rb-fin-novo" }),
         vgEl("button", { type: "button", className: "mini-download-btn", onClick: adicionar, "data-testid": "vg-rb-fin-add" }, vgEl(Plus, { size: 13 }), " Adicionar"))),
-    vgEl("p", { className: "vg-muted" }, "Um único e-mail é enviado a todos: o primeiro endereço da lista vai em “Para” e os demais em “CC”."),
+    vgEl("p", { className: "vg-muted" }, "O e-mail ao Financeiro é enviado manualmente pelo gestor, depois da aprovação, em uma única mensagem: o primeiro endereço da lista (ou o padrão acima) vai em “Para” e os demais em “CC”."),
     meta && meta.atualizadoEm && vgEl("p", { className: "vg-sub" }, `Última alteração: ${meta.atualizadoPorNome || "—"} em ${vgDataHoraBR(meta.atualizadoEm)}`),
     vgEl("div", { className: "vg-wizard-acoes" }, vgEl("button", { type: "button", className: "doc-download-btn vg-enviar", onClick: salvar, disabled: ocupado, "data-testid": "vg-rb-config-salvar" }, ocupado ? "Salvando..." : "Salvar destinatários")));
 }
