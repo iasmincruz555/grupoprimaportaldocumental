@@ -6,3 +6,30 @@
 .vg-rb-add-email { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
 .vg-rb-add-email input { flex: 1; border: 1px solid var(--cinza-frio); background: var(--card-bg); color: var(--texto); border-radius: 8px; padding: 8px 10px; font-size: 14px; font-family: inherit; min-width: 0; }
 .vg-wizard .homolog-field input[type="email"] { width: 100%; box-sizing: border-box; border: 1px solid var(--cinza-frio); background: var(--card-bg); color: var(--texto); border-radius: 8px; padding: 8px 10px; font-size: 14px; font-family: inherit; }
+
+/* Prévia do e-mail ao Financeiro e cartões mobile */
+.vg-rb-previa { width: 100%; height: 300px; border: 1px solid var(--cinza-frio); border-radius: 8px; background: #fff; margin: 8px 0 12px; }
+.vg-rb-cartao-desc span:last-child, .vg-uc-email span:last-child { text-align: right; overflow-wrap: anywhere; min-width: 0; }
+.company-card-mobile-row span:last-child { text-align: right; overflow-wrap: anywhere; min-width: 0; margin-left: 12px; }
+.company-card-mobile-top strong { overflow-wrap: anywhere; min-width: 0; }
+.vg-wizard .vg-anexo, .vg-rb-anexos .vg-anexo { min-width: 0; }
+.vg-rb-anexos .vg-anexo-nome { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 767px) {
+  .vg-rb-previa { height: 200px; }
+  .vg-rb-anexos .vg-anexo, .vg-wizard .vg-anexos .vg-anexo { max-width: 100%; }
+  .vg-rb-add-email { flex-wrap: wrap; }
+  .vg-rb-add-email input { flex: 1 1 100%; }
+  .vg-rb-add-email .vg-btn { flex: 1 1 100%; }
+  .vg-wizard-acoes { flex-direction: column-reverse; align-items: stretch; }
+  .vg-wizard-acoes .vg-btn, .vg-wizard-acoes .vg-btn-ok { width: 100%; min-height: 42px; justify-content: center; text-align: center; }
+  .vg-rb-despesa-topo { flex-wrap: wrap; }
+  .vg-toolbar .vg-toolbar-btns { width: 100%; }
+  .vg-toolbar-btns .vg-btn, .vg-toolbar-btns .mini-download-btn { flex: 1 1 auto; justify-content: center; }
+  .docs-modal .vg-wizard-acoes { flex-direction: column-reverse; }
+  .vg-filtros input, .vg-filtros select { width: 100%; min-width: 0; box-sizing: border-box; }
+}
+@media (max-width: 767px) {
+  .company-card-mobile-top { flex-wrap: wrap; gap: 6px 10px; }
+  .company-card-mobile-top .company-mini-tag { flex: 0 0 auto; }
+}

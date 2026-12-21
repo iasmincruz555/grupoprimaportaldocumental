@@ -166,7 +166,7 @@ function VgUsuarios({ me, onNotify, onMudou }) {
     vgEl("div", { className: "vg-toolbar" }, vgEl("h2", { className: "vg-h2" }, "Usuários do módulo")),
     vgEl("p", { className: "vg-muted" }, "O acesso vem do login do portal: cada pessoa aparece aqui na primeira vez que abre o módulo (administrador do portal entra como administrador; os demais, como consultor). Aqui você ajusta perfil, gestor responsável e situação."),
     erro && vgEl("div", { className: "fin-banner" }, vgEl(AlertTriangle, { size: 15 }), " ", erro),
-    vgEl("div", { className: "table-wrap" },
+    vgEl("div", { className: "table-wrap desktop-only" },
       vgEl("table", { className: "company-table vg-table" },
         vgEl("thead", null, vgEl("tr", null, ["Nome", "E-mail corporativo", "Perfil", "Gestor responsável", "Situação", "Ação"].map((t) => vgEl("th", { key: t }, t)))),
         vgEl("tbody", null, (lista || []).map((u) => vgEl("tr", { key: u.uid },
@@ -175,6 +175,13 @@ function VgUsuarios({ me, onNotify, onMudou }) {
           vgEl("td", { className: "vg-acoes-cell" },
             vgEl("button", { type: "button", className: "link-btn", onClick: () => setModal({ usuario: u }) }, vgEl(Pencil, { size: 12 }), " Editar")))))),
       lista && lista.length === 0 && vgEl("div", { className: "empty-state" }, "Nenhum usuário cadastrado.")),
+    vgEl("div", { className: "company-cards mobile-only", "data-testid": "vg-usuarios-cartoes" },
+      (lista || []).map((u) => vgEl("div", { key: u.uid, className: "company-card-mobile" },
+        vgEl("div", { className: "company-card-mobile-top" }, vgEl("strong", null, u.nome), vgEl("span", { className: "status-badge " + (u.ativo ? "status-ok" : "status-cancelada") }, u.ativo ? "Ativo" : "Inativo")),
+        vgEl("div", { className: "company-card-mobile-row vg-uc-email" }, vgEl("span", null, "E-mail"), vgEl("span", null, u.email)),
+        vgEl("div", { className: "company-card-mobile-row" }, vgEl("span", null, "Perfil"), vgEl("span", null, VG_PERFIL_LABEL[u.perfil] || u.perfil)),
+        vgEl("div", { className: "company-card-mobile-row" }, vgEl("span", null, "Gestor responsável"), vgEl("span", null, (gestorGeral && u.uid !== gestorGeral.uid && u.perfil !== "financeiro" ? gestorGeral.nome : u.gestorNome) || "—")),
+        vgEl("button", { type: "button", className: "company-card-mobile-cta", onClick: () => setModal({ usuario: u }) }, vgEl(Pencil, { size: 13 }), " Editar")))),
     modal && vgEl(VgUsuarioModal, { usuario: modal.usuario, administradores: admins, onClose: () => setModal(null), onSalvo: carregar, onNotify }));
 }
 
