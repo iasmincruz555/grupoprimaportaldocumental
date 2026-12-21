@@ -160,6 +160,8 @@ function VgUsuarios({ me, onNotify, onMudou }) {
   const carregar = () => vgApi("GET", "/usuarios").then((r) => { setLista(r.usuarios); onMudou?.(r.usuarios); setErro(null); }).catch((e) => setErro(e.message));
   useEffect(() => { carregar(); }, []);
   const admins = (lista || []).filter((u) => u.perfil === "administrador" && u.ativo);
+  // Gestor geral: Sinval é o gestor responsável de todos (e o único sem gestor) — mesmo e-mail definido no backend.
+  const gestorGeral = admins.find((u) => String(u.email || "").toLowerCase() === "sinval@grupoprimalog.com.br");
   return vgEl("div", { className: "vg-lista", "data-testid": "vg-usuarios" },
     vgEl("div", { className: "vg-toolbar" }, vgEl("h2", { className: "vg-h2" }, "Usuários do módulo")),
     vgEl("p", { className: "vg-muted" }, "O acesso vem do login do portal: cada pessoa aparece aqui na primeira vez que abre o módulo (administrador do portal entra como administrador; os demais, como consultor). Aqui você ajusta perfil, gestor responsável e situação."),
@@ -168,7 +170,7 @@ function VgUsuarios({ me, onNotify, onMudou }) {
       vgEl("table", { className: "company-table vg-table" },
         vgEl("thead", null, vgEl("tr", null, ["Nome", "E-mail corporativo", "Perfil", "Gestor responsável", "Situação", "Ação"].map((t) => vgEl("th", { key: t }, t)))),
         vgEl("tbody", null, (lista || []).map((u) => vgEl("tr", { key: u.uid },
-          vgEl("td", null, u.nome), vgEl("td", null, u.email), vgEl("td", null, VG_PERFIL_LABEL[u.perfil] || u.perfil), vgEl("td", null, u.gestorNome || "—"),
+          vgEl("td", null, u.nome), vgEl("td", null, u.email), vgEl("td", null, VG_PERFIL_LABEL[u.perfil] || u.perfil), vgEl("td", null, (gestorGeral && u.uid !== gestorGeral.uid && u.perfil !== "financeiro" ? gestorGeral.nome : u.gestorNome) || "—"),
           vgEl("td", null, vgEl("span", { className: "status-badge " + (u.ativo ? "status-ok" : "status-cancelada") }, u.ativo ? "Ativo" : "Inativo")),
           vgEl("td", { className: "vg-acoes-cell" },
             vgEl("button", { type: "button", className: "link-btn", onClick: () => setModal({ usuario: u }) }, vgEl(Pencil, { size: 12 }), " Editar")))))),
