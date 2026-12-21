@@ -164,6 +164,48 @@ function GrupoprimaPortal() {
   useEffect(() => {
     if (authenticated && (vgDeepLink || rbDeepLink)) setView("viagens");
   }, [authenticated, vgDeepLink, rbDeepLink]);
+  // Link direto "?atualizar=ID" (botão "Atualizar agora" dos e-mails de aviso de vencimento):
+  // depois do login, abre a renovação do documento (mesmo modal do botão "Atualizar").
+  // Só administradores; documento já substituído ou que não admite renovação só avisa.
+  const [atDeepLink, setAtDeepLink] = useState(() => {
+    try {
+      const v = new URLSearchParams(window.location.search).get("atualizar");
+      return v && /^[A-Za-z0-9_.:-]{1,120}$/.test(v) ? v : null;
+    } catch (e) {
+      return null;
+    }
+  });
+  const [atDocAberto, setAtDocAberto] = useState(null);
+  function limparAtDeepLink() {
+    setAtDeepLink(null);
+    setAtDocAberto(null);
+    try {
+      const u = new URL(window.location.href);
+      u.searchParams.delete("atualizar");
+      window.history.replaceState(null, "", u.pathname + (u.search || "") + u.hash);
+    } catch (e) {}
+  }
+  useEffect(() => {
+    if (!atDeepLink || !authenticated || !sessaoVerificada || pendente || !currentUser || confirmedDocs === null) return;
+    if (!can(currentUser, "atualizarDocumentos")) {
+      notify("Apenas administradores podem atualizar documentos.", "error");
+      limparAtDeepLink();
+      return;
+    }
+    const doc = marcarVersoesSubstituidas(allDocuments).find((d) => d && d.id === atDeepLink);
+    if (!doc) {
+      notify("Documento não encontrado. Ele pode ter sido excluído.", "error");
+      limparAtDeepLink();
+      return;
+    }
+    if (docFoiSubstituido(doc) || !documentoAdmiteAtualizacao(doc)) {
+      notify("Este documento já foi atualizado ou não admite atualização por aqui.", "info");
+      limparAtDeepLink();
+      return;
+    }
+    setAtDocAberto(doc);
+    setAtDeepLink(null);
+  }, [atDeepLink, authenticated, sessaoVerificada, pendente, currentUser, confirmedDocs, allDocuments]);
   // Viagens e Despesas: entrada + 1ª carga em segundo plano logo após o login (ver vgPrecarregar),
   // para a aba abrir já pronta. Falhas aqui são silenciosas — a aba tenta de novo ao abrir.
   useEffect(() => {
@@ -1082,6 +1124,15 @@ function GrupoprimaPortal() {
           }),
       ),
     ),
+    atDocAberto &&
+      /*#__PURE__*/ React.createElement(AtualizarDocumentoModal, {
+        doc: atDocAberto,
+        company: data.companies.find((c) => c.id === atDocAberto.companyId) || null,
+        companies: data.companies,
+        onClose: limparAtDeepLink,
+        onNotify: notify,
+        onDone: limparAtDeepLink,
+      }),
     /*#__PURE__*/ React.createElement(ChatDrawer, {
       open: chatOpen,
       onClose: () => setChatOpen(false),
