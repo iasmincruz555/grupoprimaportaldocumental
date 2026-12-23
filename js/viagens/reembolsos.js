@@ -443,7 +443,7 @@ function VgRbConfig({ onVoltar, onNotify }) {
     vgEl(FinCampo, { rotulo: "Gestor responsável pela aprovação", dica: " (e-mail corporativo)" },
       vgEl("input", { type: "email", value: gestor, onChange: (e) => setGestor(e.target.value), placeholder: "gestor@grupoprimalog.com.br", "data-testid": "vg-rb-gestor" })),
     vgEl("p", { className: "vg-muted" }, "O gestor precisa estar cadastrado em Usuários com o perfil Administrador. Somente ele aprova ou reprova — uma única vez — e nunca a própria solicitação."),
-    vgEl(FinCampo, { rotulo: "Financeiro — destinatários (opcional)", dica: " — sem lista, o envio vai para Cláudio R L <financeiro.recife@rodoprimatransportes.com.br>" },
+    vgEl(FinCampo, { rotulo: "Financeiro — destinatários (opcional)", dica: " — sem lista, o envio vai para Cláudio R L <financeiro.recife@grupoprimalog.com.br>, com o solicitante e o gestor em cópia" },
       vgEl("div", { className: "vg-anexos" }, fin.map((e) => vgEl("div", { key: e, className: "vg-anexo" }, vgEl("span", { className: "vg-anexo-nome" }, e), vgEl("button", { type: "button", className: "vg-anexo-x", "aria-label": "Remover " + e, onClick: () => setFin(fin.filter((x) => x !== e)) }, vgEl(X, { size: 12 }))))),
       vgEl("div", { className: "vg-rb-add-email" },
         vgEl("input", { type: "email", value: novo, onChange: (e) => setNovo(e.target.value), onKeyDown: (e) => { if (e.key === "Enter") { e.preventDefault(); adicionar(); } }, placeholder: "financeiro@grupoprimalog.com.br", "data-testid": "vg-rb-fin-novo" }),
