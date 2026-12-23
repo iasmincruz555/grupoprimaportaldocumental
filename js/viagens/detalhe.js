@@ -80,6 +80,7 @@ function VgDetalhe({ id, me, onVoltar, onEditar, onNotify, onView, onMudou }) {
       docDisponivel && vgEl("button", { type: "button", className: "mini-download-btn", onClick: () => vgBaixarBlob(`/viagens/${encodeURIComponent(v.id)}/documento.xlsx`, "prestacao-de-contas.xlsx", onNotify) }, vgEl(Download, { size: 13 }), " Excel"),
       vgEl("button", { type: "button", className: "mini-download-btn", onClick: () => vgBaixarBlob(`/viagens/${encodeURIComponent(v.id)}/planilha.xlsx`, `Viagens e Despesas - ${v.id}.xlsx`, onNotify), "data-testid": "vg-planilha-viagem" }, vgEl(Download, { size: 13 }), " Planilha oficial"),
     ),
+    vgEl(VgEnvioFinanceiroPainel, { viagem: v, onNotify, onMudou }),
     vgEl("div", { className: "vg-tabs" }, abaBtn("resumo", "Resumo"), temPrestacao && abaBtn("prestacao", "Prestação de contas"), abaBtn("historico", "Histórico")),
     aba === "resumo" && vgEl(
       "div",

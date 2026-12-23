@@ -33,3 +33,11 @@
   .company-card-mobile-top { flex-wrap: wrap; gap: 6px 10px; }
   .company-card-mobile-top .company-mini-tag { flex: 0 0 auto; }
 }
+
+/* Envio ao Financeiro no detalhe da viagem */
+.vg-ef-painel { background: var(--card-bg); border: 1px solid var(--cinza-frio); border-radius: 12px; padding: 4px 14px; margin: 0 0 14px; }
+.vg-ef-linha { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; flex-wrap: wrap; }
+.vg-ef-linha + .vg-ef-linha { border-top: 1px solid var(--cinza-frio); }
+.vg-ef-info { min-width: 0; flex: 1 1 260px; overflow-wrap: anywhere; }
+@media (max-width: 767px) { .vg-ef-linha .vg-btn { width: 100%; min-height: 42px; justify-content: center; } }
+.docs-modal .vg-dl dd { overflow-wrap: anywhere; min-width: 0; }
